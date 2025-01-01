@@ -1,0 +1,16 @@
+[workspace]
+resolver = "3"
+package.license-file = "LICENSE"
+members = [
+    "Source.Rust/OpenStg/base", 
+    "Source.Rust/OpenStg/graphics",
+    "Source.Rust/OpenStg/logic",
+    "Source.Rust/OpenStg/network"
+]
+
+[profile.dev]
+opt-level = 0
+
+[profile.release]
+opt-level = 3
+lto = true

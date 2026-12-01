@@ -9,10 +9,15 @@
  *
  * NOTE: 位数特定的
  */
-#if defined(OgMacroOptionsEnablePrecompilationHeader) && !OgMacroOptionsEnablePrecompilationHeader
+#if !defined(OgBaseMacroHeaderTagString)
+#define OgBaseMacroHeaderTagString 1
 #include <OpenStg/Base/String.h>
+#endif
+#if !defined(OgBaseMacroHeaderTagBase)
+#define OgBaseMacroHeaderTagBase 1
 #include <OpenStg/Base/Base.h>
 #endif
+#include "String.h"
 
 #if defined(OgMacroOptionsEnableSseAndSse2) && OgMacroOptionsEnableSseAndSse2
 #if defined(_MSC_VER)
@@ -34,12 +39,12 @@
 
 /* REFERENCE "https://git.musl-libc.org/cgit/musl/tree/src/string/strlen.c" */
 OgMacroGnuAttribute(always_inline) OgMacroMsvc(__forceinline) static inline
-OgUnsignedIntegerSize ogBsPvStringGetLength_MuslLibc(
-    OgConstantString OgMacroSinceC99(restrict) pcsString
+OgUnsignedIntegerSize ogPvBsNullTerminatedStringGetLength_MuslLibc(
+    OgConstantString OgMacroTagRestrict pcsString
 )
 {
     /* register 关键字以提升性能(MSVC除外)  */
-    OgMacroC(register) const OgUIntPtr *OgMacroGnuAttribute(may_alias) wWord = OgNullPtr;
+    OgMacroC(register) const OgUIntPtr *OgMacroGnuAttribute(may_alias) wWord = OgNullptr;
     OgMacroC(register) OgConstantCharacter *pcPointerToCharacter = pcsString;
     /* 对齐字节 */
     for(; OgMacroUIntPtrCast(pcPointerToCharacter) % (sizeof(OgPVoid) != 0); ++pcPointerToCharacter)
@@ -64,11 +69,11 @@ OgUnsignedIntegerSize ogBsPvStringGetLength_MuslLibc(
 }
 
 OgMacroGnuAttribute(always_inline) OgMacroMsvc(__forceinline) static inline
-OgUnsignedIntegerSize ogBsPvStringGetLength_Simple(
-    OgConstantString OgMacroSinceC99(restrict) pcsString
+OgUnsignedIntegerSize ogPvBsNullTerminatedStringGetLength_Simple(
+    OgConstantString OgMacroTagRestrict pcsString
 )
 {
-    OgMacroC(register) OgConstantString OgMacroSinceC99(restrict) pcsCurrent = pcsString;
+    OgMacroC(register) OgConstantString OgMacroTagRestrict pcsCurrent = pcsString;
     for(; *pcsCurrent != '\0'; ++pcsCurrent)
         ;
     return OgMacroStaticCast(OgUnsignedIntegerSize, pcsCurrent - pcsString);
@@ -77,20 +82,20 @@ OgUnsignedIntegerSize ogBsPvStringGetLength_Simple(
 #if defined(OgMacroOptionsEnableSseAndSse2) && OgMacroOptionsEnableSseAndSse2
 OgMacroGnuAttribute(always_inline, target("sse"), target("sse2"))
 OgMacroMsvc(__forceinline) static inline
-OgUnsignedIntegerSize ogBsPvStringGetLength_SseAndSse2(
-    OgConstantString OgMacroSinceC99(restrict) pcsString
+OgUnsignedIntegerSize ogPvBsStringGetLength_SseAndSse2(
+    OgConstantString OgMacroTagRestrict pcsString
 )
 {
-    return ogBsPvStringGetLength_Simple(pcsString);
+    return ogPvBsNullTerminatedStringGetLength_Simple(pcsString);
 }
 #endif
 
-OgUnsignedIntegerSize OgBsStringGetLength(
-    OgConstantString OgMacroSinceC99(restrict) pcsString
+OgUnsignedIntegerSize OgBsNullTerminatedStringGetLength(
+    OgConstantString OgMacroTagRestrict pcsString
 )
 {
-    return ogBsPvStringGetLength_MuslLibc(pcsString);
-    return ogBsPvStringGetLength_Simple(pcsString);
+    return ogPvBsNullTerminatedStringGetLength_MuslLibc(pcsString);
+    return ogPvBsNullTerminatedStringGetLength_Simple(pcsString);
 }
 /*
  * NOLINTEND(cppcoreguidelines-pro-bounds-pointer-arithmetic,cppcoreguidelines-avoid-magic-numbers)

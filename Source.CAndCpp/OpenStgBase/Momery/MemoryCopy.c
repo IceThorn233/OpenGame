@@ -18,7 +18,13 @@
 #define OgDefinitionMemoryUnsafeCopy OgBsMemoryUnsafeCopy_FromMuslLibC
 #endif
 
-const struct OgBsStMemoryUnsafeCopy s_cfnMemoryCopy[] = {
+#define ogPvMacroGenerateOgBsStMemoryCopy(f) \
+    { \
+        .fn = (&f), \
+        .szName = (#f), \
+    }
+
+static const struct OgBsStMemoryUnsafeCopy s_cfnMemoryCopy[] = {
     ogPvMacroGenerateOgBsStMemoryCopy(OgBsMemoryUnsafeCopy_Simple),
     ogPvMacroGenerateOgBsStMemoryCopy(OgBsMemoryUnsafeCopy_FromMuslLibC),
     ogPvMacroGenerateOgBsStMemoryCopy(OgBsMemoryUnsafeCopy_SystemLibC),
@@ -30,12 +36,12 @@ const struct OgBsStMemoryUnsafeCopy s_cfnMemoryCopy[] = {
     ogPvMacroGenerateOgBsStMemoryCopy(OgBsMemoryUnsafeCopy_Avx),
 #endif
 };
-void OgBsMoreMemoryCopyGetList(
+void OgBsMoreMemoryUnsafeCopy(
     const struct OgBsStMemoryUnsafeCopy **const pcrgstOutput,
     OgUnsignedIntegerSize *const puLengthOutput
 )
 {
-    if(pcrgstOutput == OgNullPtr || puLengthOutput == OgNullPtr)
+    if(pcrgstOutput == OgNullptr || puLengthOutput == OgNullptr)
     {
         return;
     }

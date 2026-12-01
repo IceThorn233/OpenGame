@@ -15,8 +15,8 @@
 #endif
 
 void OgBsMemoryUnsafeCopy_SystemLibC(
-    OgPVoid OgMacroSinceC99(restrict) const pvDestination,
-    OgPCVoid OgMacroSinceC99(restrict) const pcvSource,
+    OgPVoid OgMacroTagRestrict const pvDestination,
+    OgPCVoid OgMacroTagRestrict const pcvSource,
     OgUnsignedIntegerSize const ucCount
 )
 {

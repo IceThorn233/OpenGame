@@ -22,13 +22,13 @@ enum OgBsStringException
     OgBsStrExcInsufficientBuffer = 0x00000001,
     OgBsStrExcBufferOverflow = 0x00000001,
     /**
-     * @var OgBsStringException OgBsStrExcInvaildParameter
-     * Parameter is null
+     * @var OgBsStringException OgBsStrExcInvalidParameter
+     * @brief Parameter is null
      */
-    OgBsStrExcInvaildParameter = 0x00000002,
+    OgBsStrExcInvalidParameter = 0x00000002,
     /**
      * @var OgBsStringException OgBsStrExcAyachiNene
-     * Ciallo～(∠・ω< )⌒★
+     * @brief Ciallo～(∠・ω< )⌒★
      */
     OgBsStrExcAyachiNene = 0x0d000721,
 };
@@ -68,10 +68,12 @@ enum OgBsStringManipulationOptions
  *
  * @anchor IceThorn
  * @param pcsString pointer to the null-terminated byte string to be examined
- * @return The length of the null-terminated byte string 'pcsString'
+ * @return Return a value to indicate what went wrong.
  */
 extern
-OgUnsignedIntegerSize OgBsStringGetLength(OgConstantString OgMacroSinceC99(restrict) pcsString);
+OgUnsignedIntegerSize OgBsNullTerminatedStringGetLength(
+    OgConstantString OgMacroTagRestrict pcsString
+);
 
 /**
  * Appends a string.
@@ -81,15 +83,15 @@ OgUnsignedIntegerSize OgBsStringGetLength(OgConstantString OgMacroSinceC99(restr
  *
  * @brief Appends a string.
  * @param pcsSource Pointer to the null-terminated byte string to copy from.
+ * @param uDestinationLength Maximum number of characters to write,
  * @param psDestination Pointer to the null-terminated byte string to append to.
- * @param sDestinationLength Maximum number of characters to write,
  * @param ufStringManipulationOptions Options of the manipulation.
- * @return OgBsStrExcInvaildArgument If 'pcsSource' is null.
+ * @return Return a value to indicate what went wrong.
  */
 extern
-enum OgBsStringException OgBsStringAppend(
+enum OgBsStringException OgBsNullTerminatedStringAppend(
     OgString psDestination,
-    OgSignedIntegerSize sDestinationLength,
+    OgUnsignedIntegerSize uDestinationLength,
     OgConstantString pcsSource,
     enum OgBsStringManipulationOptions ufStringManipulationOptions
 );

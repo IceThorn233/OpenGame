@@ -44,7 +44,7 @@ if(LoaderArchitecture AND NOT (LoaderArchitecture STREQUAL "Auto"))
     if(NOT (LoaderArchitecture MATCHES [=[^(MicrokernelLike|OneProcess)$]=]))
         message(
             FATAL_ERROR
-                "Invaild value '${LoaderArchitecture}' for 'LoaderArchitecture'."
+                "Invalid value '${LoaderArchitecture}' for 'LoaderArchitecture'."
         )
     endif()
 else()
@@ -57,7 +57,7 @@ endif()
 if(ThreadLibrary AND NOT (ThreadLibrary STREQUAL "Auto"))
     if(NOT (ThreadLibrary MATCHES [=[^(C11Threads|Pthread|McfGThread)$]=]))
         message(
-            FATAL_ERROR "Invaild value '${ThreadLibrary}' for 'ThreadLibrary'"
+            FATAL_ERROR "Invalid value '${ThreadLibrary}' for 'ThreadLibrary'"
         )
     endif()
     if(ThreadLibrary STREQUAL "McfGThread")
@@ -76,7 +76,7 @@ if(ThreadLibrary AND NOT (ThreadLibrary STREQUAL "Auto"))
     elseif(ThreadLibrary STREQUAL "C11Threads")
     else()
         message(
-            FATAL_ERROR "Invaild value '${ThreadLibrary}' for 'ThreadLibrary'."
+            FATAL_ERROR "Invalid value '${ThreadLibrary}' for 'ThreadLibrary'."
         )
     endif()
 else()
@@ -137,6 +137,10 @@ target_sources(
         Source.CAndCpp/OpenStgBase/Momery/MemoryCopy.Simple.c
         Source.CAndCpp/OpenStgBase/Momery/MemoryCopy.MuslLibC.c
         Source.CAndCpp/OpenStgBase/Momery/MemoryCopy.SystemLibC.c
+        # Source.CAndCpp/OpenStgBase/Benchmark/Timer.c
+        Source.CAndCpp/OpenStgBase/Benchmark/Timer.Posix.c
+        Source.CAndCpp/OpenStgBase/Benchmark/Timer.Posix.Clock.c
+        # Source.CAndCpp/OpenStgBase/Benchmark/Timer.Posix.Times.c
         $<$<BOOL:${EnableSseAndSse2}>:Source.CAndCpp/OpenStgBase/Momery/MemoryCopy.SIMD.X86_64.SseAndSse2.c>
         $<$<BOOL:${EnableAvx}>:Source.CAndCpp/OpenStgBase/Momery/MemoryCopy.SIMD.X86_64.Avx.c>
 )
@@ -159,7 +163,7 @@ if(EnablePrecompilationHeaders)
             $<BUILD_INTERFACE:<OpenStg/Base/Base.h$<ANGLE-R>>
             $<BUILD_INTERFACE:<OpenStg/Base/Memory.h$<ANGLE-R>>
             $<BUILD_INTERFACE:<OpenStg/Base/String.h$<ANGLE-R>>
-            $<BUILD_INTERFACE:<OpenStg/Base/More/Memory.h$<ANGLE-R>>
+            $<BUILD_INTERFACE:<OpenStg/Base/Benchmark.h$<ANGLE-R>>
     )
 endif()
 target_include_directories(OpenStgBase SYSTEM PUBLIC Source.CAndCpp/Include)
@@ -207,7 +211,7 @@ target_compile_options(
         "$<$<AND:$<C_COMPILER_ID:GNU>>:-fexec-charset=UTF-8;-finput-charset=UTF-8;-fms-extensions>"
         "$<$<AND:$<CXX_COMPILER_ID:GNU>,$<COMPILE_LANGUAGE:CXX>>:-Wregister>"
         "$<$<AND:$<C_COMPILER_ID:Clang>>:-Wpedantic;-Wconversion;-Wcast-align;-Wno-unused-parameter;-Wlifetime-safety-all>"
-        "$<$<AND:$<C_COMPILER_ID:Clang>>:-Wno-unused-function>"
+        "$<$<AND:$<C_COMPILER_ID:Clang>>:-Wno-unused-function;-Wtautological-pointer-compare>"
         "$<$<AND:$<C_COMPILER_ID:Clang>>:-fms-extensions>"
         "$<$<AND:$<CXX_COMPILER_ID:Clang>,$<COMPILE_LANGUAGE:CXX>>:-Wregister>"
         "$<$<AND:$<C_COMPILER_ID:GNU>,$<BOOL:${EnableAnalyzer}>>:-fanalyzer;-Wanalyzer-allocation-size;-Wanalyzer-null-dereference>"
@@ -264,6 +268,8 @@ if(EnableUnitTest)
                 Source.CAndCpp/OpenStgBase/UnitTest/StringGetLength.UnitTest.cpp
     )
     catch_discover_tests(UnitTest)
+endif()
+if(EnableBenchmark)
 endif()
 if(EnableClient)
     if(CMAKE_VERSION VERSION_GREATER_EQUAL 4.1)

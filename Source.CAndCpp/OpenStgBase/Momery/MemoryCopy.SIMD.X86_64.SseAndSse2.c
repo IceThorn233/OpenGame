@@ -19,8 +19,8 @@
 
 OgMacroGnuAttribute(always_inline, target("sse"), target("sse2"), nonnull(1, 2))
 OgMacroMsvc(__forceinline) static inline
-void ogBsPvMemoryCopy16Byte128Bit_SseAndSse2_AlignedDestination(
-    OgPCVoid OgMacroSinceC99(restrict) pcvSource, OgPVoid OgMacroSinceC99(restrict) pvDestination
+void ogPvBsMemoryCopy16Byte128Bit_SseAndSse2_AlignedDestination(
+    OgPCVoid OgMacroTagRestrict pcvSource, OgPVoid OgMacroTagRestrict pvDestination
 )
 {
     const __m128i memoryAtIndex0 =
@@ -30,8 +30,8 @@ void ogBsPvMemoryCopy16Byte128Bit_SseAndSse2_AlignedDestination(
 
 OgMacroGnuAttribute(always_inline, target("sse"), target("sse2"), nonnull(1, 2))
 OgMacroMsvc(__forceinline) static inline
-void ogBsPvMemoryCopy32Byte256Bit_SseAndSse2_AlignedDestination(
-    OgPCVoid OgMacroSinceC99(restrict) pcvSource, OgPVoid OgMacroSinceC99(restrict) pvDestination
+void ogPvBsMemoryCopy32Byte256Bit_SseAndSse2_AlignedDestination(
+    OgPCVoid OgMacroTagRestrict pcvSource, OgPVoid OgMacroTagRestrict pvDestination
 )
 {
     const __m128i memoryAtIndex0 =
@@ -44,8 +44,8 @@ void ogBsPvMemoryCopy32Byte256Bit_SseAndSse2_AlignedDestination(
 
 OgMacroGnuAttribute(always_inline, target("sse"), target("sse2"), nonnull(1, 2))
 OgMacroMsvc(__forceinline) static inline
-void ogBsPvMemoryCopy64Byte512Bit_SseAndSse2_AlignedDestination(
-    OgPCVoid OgMacroSinceC99(restrict) pcvSource, OgPVoid OgMacroSinceC99(restrict) pvDestination
+void ogPvBsMemoryCopy64Byte512Bit_SseAndSse2_AlignedDestination(
+    OgPCVoid OgMacroTagRestrict pcvSource, OgPVoid OgMacroTagRestrict pvDestination
 )
 {
     const __m128i memoryAtIndex0 =
@@ -64,8 +64,8 @@ void ogBsPvMemoryCopy64Byte512Bit_SseAndSse2_AlignedDestination(
 
 OgMacroGnuAttribute(always_inline, target("sse"), target("sse2"), nonnull(1, 2))
 OgMacroMsvc(__forceinline) static inline
-void ogBsPvMemoryCopy128Byte1024Bit_SseAndSse2_AlignedDestination(
-    OgPCVoid OgMacroSinceC99(restrict) pcvSource, OgPVoid OgMacroSinceC99(restrict) pvDestination
+void ogPvBsMemoryCopy128Byte1024Bit_SseAndSse2_AlignedDestination(
+    OgPCVoid OgMacroTagRestrict pcvSource, OgPVoid OgMacroTagRestrict pvDestination
 )
 {
     const __m128i memoryAtIndex0 = _mm_load_si128(OgMacroStaticCast(const __m128i *, pcvSource));
@@ -95,9 +95,9 @@ void ogBsPvMemoryCopy128Byte1024Bit_SseAndSse2_AlignedDestination(
 
 OgMacroGnuAttribute(always_inline, target("sse"), target("sse2"), nonnull(1, 2))
 OgMacroMsvc(__forceinline) static inline
-void ogBsPvMemoryCopy128Byte1024Bit_SseAndSse2_AlignedDestination_Prefetch(
-    OgPCVoid OgMacroSinceC99(restrict) pcvSource,
-    OgPVoid OgMacroSinceC99(restrict) pvDestination,
+void ogPvBsMemoryCopy128Byte1024Bit_SseAndSse2_AlignedDestination_Prefetch(
+    OgPCVoid OgMacroTagRestrict pcvSource,
+    OgPVoid OgMacroTagRestrict pvDestination,
     OgPCVoid pcvPrefetchAddress
 )
 {
@@ -129,8 +129,8 @@ void ogBsPvMemoryCopy128Byte1024Bit_SseAndSse2_AlignedDestination_Prefetch(
 }
 OgMacroGnuAttribute(always_inline, target("sse"), target("sse2"), nonnull(1, 2))
 OgMacroMsvc(__forceinline) static inline
-void ogBsPvMemoryCopy16Byte128Bit_SseAndSse2_UnalignedDestination(
-    OgPCVoid OgMacroSinceC99(restrict) pcvSource, OgPVoid OgMacroSinceC99(restrict) pvDestination
+void ogPvBsMemoryCopy16Byte128Bit_SseAndSse2_UnalignedDestination(
+    OgPCVoid OgMacroTagRestrict pcvSource, OgPVoid OgMacroTagRestrict pvDestination
 )
 {
     const __m128i memoryAtIndex0 =
@@ -140,8 +140,8 @@ void ogBsPvMemoryCopy16Byte128Bit_SseAndSse2_UnalignedDestination(
 
 OgMacroGnuAttribute(always_inline, target("sse"), target("sse2"), nonnull(1, 2))
 OgMacroMsvc(__forceinline) static inline
-void ogBsPvMemoryCopy32Byte256Bit_SseAndSse2_UnalignedDestination(
-    OgPCVoid OgMacroSinceC99(restrict) pcvSource, OgPVoid OgMacroSinceC99(restrict) pvDestination
+void ogPvBsMemoryCopy32Byte256Bit_SseAndSse2_UnalignedDestination(
+    OgPCVoid OgMacroTagRestrict pcvSource, OgPVoid OgMacroTagRestrict pvDestination
 )
 {
     const __m128i memoryAtIndex0 = _mm_load_si128(OgMacroStaticCast(const __m128i *, pcvSource));
@@ -153,8 +153,8 @@ void ogBsPvMemoryCopy32Byte256Bit_SseAndSse2_UnalignedDestination(
 
 OgMacroGnuAttribute(always_inline, target("sse"), target("sse2"), nonnull(1, 2))
 OgMacroMsvc(__forceinline) static inline
-void ogBsPvMemoryCopy64Byte512Bit_SseAndSse2_UnalignedDestination(
-    OgPCVoid OgMacroSinceC99(restrict) pcvSource, OgPVoid OgMacroSinceC99(restrict) pvDestination
+void ogPvBsMemoryCopy64Byte512Bit_SseAndSse2_UnalignedDestination(
+    OgPCVoid OgMacroTagRestrict pcvSource, OgPVoid OgMacroTagRestrict pvDestination
 )
 {
     const __m128i memoryAtIndex0 =
@@ -173,9 +173,9 @@ void ogBsPvMemoryCopy64Byte512Bit_SseAndSse2_UnalignedDestination(
 
 OgMacroGnuAttribute(always_inline, target("sse"), target("sse2"), nonnull(1, 2))
 OgMacroMsvc(__forceinline) static inline
-void ogBsPvMemoryCopy128Byte1024Bit_SseAndSse2_UnalignedDestination_Prefetch(
-    OgPCVoid OgMacroSinceC99(restrict) pcvSource,
-    OgPVoid OgMacroSinceC99(restrict) pvDestination,
+void ogPvBsMemoryCopy128Byte1024Bit_SseAndSse2_UnalignedDestination_Prefetch(
+    OgPCVoid OgMacroTagRestrict pcvSource,
+    OgPVoid OgMacroTagRestrict pvDestination,
     OgPCVoid pcvPrefetchAddress
 )
 {
@@ -206,8 +206,8 @@ void ogBsPvMemoryCopy128Byte1024Bit_SseAndSse2_UnalignedDestination_Prefetch(
 }
 OgMacroGnuAttribute(always_inline, target("sse"), target("sse2"), nonnull(1, 2))
 OgMacroMsvc(__forceinline) static inline
-void ogBsPvMemoryCopy128Byte1024Bit_SseAndSse2_UnalignedDestination(
-    OgPCVoid OgMacroSinceC99(restrict) pcvSource, OgPVoid OgMacroSinceC99(restrict) pvDestination
+void ogPvBsMemoryCopy128Byte1024Bit_SseAndSse2_UnalignedDestination(
+    OgPCVoid OgMacroTagRestrict pcvSource, OgPVoid OgMacroTagRestrict pvDestination
 )
 {
     const __m128i memoryAtIndex0 = _mm_load_si128(OgMacroStaticCast(const __m128i *, pcvSource));
@@ -235,20 +235,15 @@ void ogBsPvMemoryCopy128Byte1024Bit_SseAndSse2_UnalignedDestination(
     _mm_storeu_si128(OgMacroReinterpretCast(__m128i *, pvDestination) + 7, memoryAtIndex7);
 }
 
-/*
- * NOTE: 没有些检查，没有写检查，没有写检查
- */
-
-OgMacroGnuAttribute(always_inline, target("sse"), target("sse2"), nonnull(1, 2))
 void OgBsMemoryUnsafeCopy_SseAndSse2(
-    OgPVoid OgMacroSinceC99(restrict) const pvDestination,
-    OgPCVoid OgMacroSinceC99(restrict) const pcvSource,
+    OgPVoid OgMacroTagRestrict const pvDestination,
+    OgPCVoid OgMacroTagRestrict const pcvSource,
     OgUnsignedIntegerSize const ucCount
 )
 {
-    OgMacroC(register) const OgUnsignedByte *OgMacroSinceC99(restrict) pcbSource =
+    OgMacroC(register) const OgUnsignedByte *OgMacroTagRestrict pcbSource =
         OgMacroReinterpretCast(const OgUnsignedByte *, pcvSource);
-    OgMacroC(register) OgUnsignedByte *OgMacroSinceC99(restrict) pbDestination =
+    OgMacroC(register) OgUnsignedByte *OgMacroTagRestrict pbDestination =
         OgMacroReinterpretCast(OgUnsignedByte *, pvDestination);
     OgMacroC(register) OgUnsignedIntegerSize uCount = ucCount;
 
@@ -264,7 +259,7 @@ void OgBsMemoryUnsafeCopy_SseAndSse2(
     {
         for(; (uCount >> 8) != 0; pcbSource += 128, pbDestination += 128, uCount -= 128)
         {
-            ogBsPvMemoryCopy128Byte1024Bit_SseAndSse2_AlignedDestination_Prefetch(
+            ogPvBsMemoryCopy128Byte1024Bit_SseAndSse2_AlignedDestination_Prefetch(
                 OgMacroReinterpretCast(OgPCVoid, pcbSource),
                 OgMacroReinterpretCast(OgPVoid, pbDestination),
                 OgMacroReinterpretCast(OgPCVoid, pcbSource + 256)
@@ -272,7 +267,7 @@ void OgBsMemoryUnsafeCopy_SseAndSse2(
         }
         if(uCount & 128)
         {
-            ogBsPvMemoryCopy128Byte1024Bit_SseAndSse2_AlignedDestination(
+            ogPvBsMemoryCopy128Byte1024Bit_SseAndSse2_AlignedDestination(
                 OgMacroReinterpretCast(OgPCVoid, pcbSource),
                 OgMacroReinterpretCast(OgPVoid, pbDestination)
             );
@@ -281,7 +276,7 @@ void OgBsMemoryUnsafeCopy_SseAndSse2(
         /* 64 字节为单位复制 */
         if(uCount & 64)
         {
-            ogBsPvMemoryCopy64Byte512Bit_SseAndSse2_AlignedDestination(
+            ogPvBsMemoryCopy64Byte512Bit_SseAndSse2_AlignedDestination(
                 OgMacroStaticCast(OgPCVoid, pcbSource), OgMacroStaticCast(OgPVoid, pbDestination)
             );
             pcbSource += 64;
@@ -291,7 +286,7 @@ void OgBsMemoryUnsafeCopy_SseAndSse2(
         /* 32 字节为单位复制 */
         if(uCount & 32)
         {
-            ogBsPvMemoryCopy32Byte256Bit_SseAndSse2_AlignedDestination(
+            ogPvBsMemoryCopy32Byte256Bit_SseAndSse2_AlignedDestination(
                 OgMacroStaticCast(OgPCVoid, pcbSource), OgMacroStaticCast(OgPVoid, pbDestination)
             );
             pcbSource += 32;
@@ -301,67 +296,12 @@ void OgBsMemoryUnsafeCopy_SseAndSse2(
         /* 16 字节为单位复制 */
         if(uCount & 16)
         {
-            ogBsPvMemoryCopy16Byte128Bit_SseAndSse2_AlignedDestination(
+            ogPvBsMemoryCopy16Byte128Bit_SseAndSse2_AlignedDestination(
                 OgMacroStaticCast(OgPCVoid, pcbSource), OgMacroStaticCast(OgPVoid, pbDestination)
             );
             pcbSource += 16;
             pbDestination += 16;
             uCount -= 16;
-        }
-        _mm_sfence();
-        for(; uCount != 0; ++pcbSource, ++pbDestination, --uCount)
-        {
-            *pbDestination = *pcbSource;
-        }
-        return;
-    }
-    else
-    /* SSE 和 SSE2 的 _mm_storeu_si128 不要求pbDestination对齐 */
-    /* 飞肠省事 */
-    {
-        /* 128字节为单位复制 */
-        for(; (uCount >> 8) != 0; pcbSource += 128, pbDestination += 128, uCount -= 128)
-        {
-            ogBsPvMemoryCopy128Byte1024Bit_SseAndSse2_UnalignedDestination_Prefetch(
-                OgMacroReinterpretCast(OgPCVoid, pcbSource),
-                OgMacroReinterpretCast(OgPVoid, pbDestination),
-                OgMacroReinterpretCast(OgPCVoid, pcbSource + 256)
-            );
-        }
-        if(uCount & 128)
-        {
-            ogBsPvMemoryCopy128Byte1024Bit_SseAndSse2_UnalignedDestination(
-                OgMacroReinterpretCast(OgPCVoid, pcbSource),
-                OgMacroReinterpretCast(OgPVoid, pbDestination)
-            );
-            pcbSource += 128, pbDestination += 128;
-        }
-        /* 64 字节为单位复制 */
-        if(uCount & 64)
-        {
-            ogBsPvMemoryCopy64Byte512Bit_SseAndSse2_UnalignedDestination(
-                OgMacroStaticCast(OgPCVoid, pcbSource), OgMacroStaticCast(OgPVoid, pbDestination)
-            );
-            pcbSource += 64;
-            pbDestination += 64;
-        }
-        /* 32 字节为单位复制 */
-        if(uCount & 32)
-        {
-            ogBsPvMemoryCopy32Byte256Bit_SseAndSse2_UnalignedDestination(
-                OgMacroStaticCast(OgPCVoid, pcbSource), OgMacroStaticCast(OgPVoid, pbDestination)
-            );
-            pcbSource += 32;
-            pbDestination += 32;
-        }
-        /* 16 字节为单位复制 */
-        if(uCount & 16)
-        {
-            ogBsPvMemoryCopy16Byte128Bit_SseAndSse2_UnalignedDestination(
-                OgMacroStaticCast(OgPCVoid, pcbSource), OgMacroStaticCast(OgPVoid, pbDestination)
-            );
-            pcbSource += 16;
-            pbDestination += 16;
         }
         _mm_sfence();
         /* 8 字节为单位复制 */
@@ -390,6 +330,61 @@ void OgBsMemoryUnsafeCopy_SseAndSse2(
         {
             *OgMacroReinterpretCast(OgUnsignedByte *, pbDestination) =
                 *OgMacroReinterpretCast(const OgUnsignedByte *, pcbSource);
+        }
+        return;
+    }
+    else
+    /* SSE 和 SSE2 的 _mm_storeu_si128 不要求pbDestination对齐 */
+    /* 飞肠省事 */
+    {
+        /* 128字节为单位复制 */
+        for(; (uCount >> 8) != 0; pcbSource += 128, pbDestination += 128, uCount -= 128)
+        {
+            ogPvBsMemoryCopy128Byte1024Bit_SseAndSse2_UnalignedDestination_Prefetch(
+                OgMacroReinterpretCast(OgPCVoid, pcbSource),
+                OgMacroReinterpretCast(OgPVoid, pbDestination),
+                OgMacroReinterpretCast(OgPCVoid, pcbSource + 256)
+            );
+        }
+        if(uCount & 128)
+        {
+            ogPvBsMemoryCopy128Byte1024Bit_SseAndSse2_UnalignedDestination(
+                OgMacroReinterpretCast(OgPCVoid, pcbSource),
+                OgMacroReinterpretCast(OgPVoid, pbDestination)
+            );
+            pcbSource += 128, pbDestination += 128;
+        }
+        /* 64 字节为单位复制 */
+        if(uCount & 64)
+        {
+            ogPvBsMemoryCopy64Byte512Bit_SseAndSse2_UnalignedDestination(
+                OgMacroStaticCast(OgPCVoid, pcbSource), OgMacroStaticCast(OgPVoid, pbDestination)
+            );
+            pcbSource += 64;
+            pbDestination += 64;
+        }
+        /* 32 字节为单位复制 */
+        if(uCount & 32)
+        {
+            ogPvBsMemoryCopy32Byte256Bit_SseAndSse2_UnalignedDestination(
+                OgMacroStaticCast(OgPCVoid, pcbSource), OgMacroStaticCast(OgPVoid, pbDestination)
+            );
+            pcbSource += 32;
+            pbDestination += 32;
+        }
+        /* 16 字节为单位复制 */
+        if(uCount & 16)
+        {
+            ogPvBsMemoryCopy16Byte128Bit_SseAndSse2_UnalignedDestination(
+                OgMacroStaticCast(OgPCVoid, pcbSource), OgMacroStaticCast(OgPVoid, pbDestination)
+            );
+            pcbSource += 16;
+            pbDestination += 16;
+        }
+        _mm_sfence();
+        for(; uCount != 0; ++pcbSource, ++pbDestination, --uCount)
+        {
+            *pbDestination = *pcbSource;
         }
         return;
     }

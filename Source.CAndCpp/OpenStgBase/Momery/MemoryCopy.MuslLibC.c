@@ -29,16 +29,16 @@
  * @date Beijing 2026-11-12 23:04:43
  */
 void OgBsMemoryUnsafeCopy_FromMuslLibC(
-    OgPVoid OgMacroSinceC99(restrict) const pvDestination,
-    OgPCVoid OgMacroSinceC99(restrict) const pcvSource,
+    OgPVoid OgMacroTagRestrict const pvDestination,
+    OgPCVoid OgMacroTagRestrict const pcvSource,
     OgUnsignedIntegerSize const ucCount
 )
 {
     typedef OgUnsignedInteger32 OgMacroGnuAttribute(may_alias) U32;
 
-    OgUnsignedByte *OgMacroSinceC99(restrict) pbDestination =
+    OgUnsignedByte *OgMacroTagRestrict pbDestination =
         OgMacroStaticCast(OgUnsignedByte *, pvDestination);
-    const OgUnsignedByte *OgMacroSinceC99(restrict) pcbSource =
+    const OgUnsignedByte *OgMacroTagRestrict pcbSource =
         OgMacroStaticCast(const OgUnsignedByte *, pcvSource);
     OgUnsignedIntegerSize uSizeToCopy = ucCount;
     U32 u32Word1 = 0;

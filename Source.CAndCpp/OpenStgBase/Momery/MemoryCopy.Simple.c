@@ -14,14 +14,14 @@
 #endif
 
 void OgBsMemoryUnsafeCopy_Simple(
-    OgPVoid OgMacroSinceC99(restrict) const pvDestination,
-    OgPCVoid OgMacroSinceC99(restrict) const pcvSource,
+    OgPVoid OgMacroTagRestrict const pvDestination,
+    OgPCVoid OgMacroTagRestrict const pcvSource,
     OgUnsignedIntegerSize const ucCount
 )
 {
-    OgUnsignedByte *OgMacroSinceC99(restrict) const pbDestination =
+    OgUnsignedByte *OgMacroTagRestrict const pbDestination =
         OgMacroStaticCast(OgUnsignedByte *, pvDestination);
-    const OgUnsignedByte *OgMacroSinceC99(restrict) const pcbSource =
+    const OgUnsignedByte *OgMacroTagRestrict const pcbSource =
         OgMacroStaticCast(const OgUnsignedByte *, pcvSource);
     for(OgUnsignedIntegerSize uIndex = 0; uIndex < ucCount; ++uIndex)
     {

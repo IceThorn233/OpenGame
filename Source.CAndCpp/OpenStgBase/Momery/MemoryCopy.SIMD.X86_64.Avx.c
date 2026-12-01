@@ -1,9 +1,8 @@
-
 /*
  * NOLINTBEGIN(cppcoreguidelines-pro-bounds-pointer-arithmetic,cppcoreguidelines-avoid-magic-numbers)
  */
 
-#if defined(OgMacroOptionsEnableAvx) && OgMacroOptionsEnableAvx
+#if (defined(OgMacroOptionsEnableAvx) && OgMacroOptionsEnableAvx) && (defined(__AVX__) && __AVX__)
 #if defined(_MSC_VER)
 #include <intrin.h>
 #else
@@ -19,8 +18,8 @@
 /* Aligned */
 
 OgMacroGnuAttribute(always_inline, target("avx")) OgMacroMsvc(__forceinline) static inline
-void ogBsPvMemoryCopy32Byte256Bit_Avx_AlignedDestination(
-    OgPCVoid OgMacroSinceC99(restrict) pcvSource, OgPVoid OgMacroSinceC99(restrict) pvDestination
+void ogPvBsMemoryCopy32Byte256Bit_Avx_AlignedDestination(
+    OgPCVoid OgMacroTagRestrict pcvSource, OgPVoid OgMacroTagRestrict pvDestination
 )
 {
     const __m256i memoryAtIndex0 =
@@ -29,8 +28,8 @@ void ogBsPvMemoryCopy32Byte256Bit_Avx_AlignedDestination(
 }
 
 OgMacroGnuAttribute(always_inline, target("avx")) OgMacroMsvc(__forceinline) static inline
-void ogBsPvMemoryCopy64Byte512Bit_Avx_AlignedDestination(
-    OgPCVoid OgMacroSinceC99(restrict) pcvSource, OgPVoid OgMacroSinceC99(restrict) pvDestination
+void ogPvBsMemoryCopy64Byte512Bit_Avx_AlignedDestination(
+    OgPCVoid OgMacroTagRestrict pcvSource, OgPVoid OgMacroTagRestrict pvDestination
 )
 {
     const __m256i memoryAtIndex0 =
@@ -42,8 +41,8 @@ void ogBsPvMemoryCopy64Byte512Bit_Avx_AlignedDestination(
 }
 
 OgMacroGnuAttribute(always_inline, target("avx")) OgMacroMsvc(__forceinline) static inline
-void ogBsPvMemoryCopy128Byte1024Bit_Avx_AlignedDestination(
-    OgPCVoid OgMacroSinceC99(restrict) pcvSource, OgPVoid OgMacroSinceC99(restrict) pvDestination
+void ogPvBsMemoryCopy128Byte1024Bit_Avx_AlignedDestination(
+    OgPCVoid OgMacroTagRestrict pcvSource, OgPVoid OgMacroTagRestrict pvDestination
 )
 {
     const __m256i memoryAtIndex0 =
@@ -60,8 +59,8 @@ void ogBsPvMemoryCopy128Byte1024Bit_Avx_AlignedDestination(
     _mm256_store_si256(OgMacroReinterpretCast(__m256i *, pvDestination) + 3, memoryAtIndex3);
 }
 OgMacroGnuAttribute(always_inline, target("avx")) OgMacroMsvc(__forceinline) static inline
-void ogBsPvMemoryCopy256Byte2048Bit_Avx_AlignedDestination(
-    OgPCVoid OgMacroSinceC99(restrict) pcvSource, OgPVoid OgMacroSinceC99(restrict) pvDestination
+void ogPvBsMemoryCopy256Byte2048Bit_Avx_AlignedDestination(
+    OgPCVoid OgMacroTagRestrict pcvSource, OgPVoid OgMacroTagRestrict pvDestination
 )
 {
     const __m256i memoryAtIndex0 =
@@ -90,9 +89,9 @@ void ogBsPvMemoryCopy256Byte2048Bit_Avx_AlignedDestination(
     _mm256_store_si256(OgMacroReinterpretCast(__m256i *, pvDestination) + 7, memoryAtIndex7);
 }
 OgMacroGnuAttribute(always_inline, target("avx")) OgMacroMsvc(__forceinline) static inline
-void ogBsPvMemoryCopy256Byte2048Bit_Avx_AlignedDestination_Prefetch(
-    OgPCVoid OgMacroSinceC99(restrict) pcvSource,
-    OgPVoid OgMacroSinceC99(restrict) pvDestination,
+void ogPvBsMemoryCopy256Byte2048Bit_Avx_AlignedDestination_Prefetch(
+    OgPCVoid OgMacroTagRestrict pcvSource,
+    OgPVoid OgMacroTagRestrict pvDestination,
     OgPCVoid pcvPrefetchAddress
 )
 {
@@ -124,8 +123,8 @@ void ogBsPvMemoryCopy256Byte2048Bit_Avx_AlignedDestination_Prefetch(
 }
 /* Unaligned */
 OgMacroGnuAttribute(always_inline, target("avx")) OgMacroMsvc(__forceinline) static inline
-void ogBsPvMemoryCopy32Byte256Bit_Avx_UnalignedDestination(
-    OgPCVoid OgMacroSinceC99(restrict) pcvSource, OgPVoid OgMacroSinceC99(restrict) pvDestination
+void ogPvBsMemoryCopy32Byte256Bit_Avx_UnalignedDestination(
+    OgPCVoid OgMacroTagRestrict pcvSource, OgPVoid OgMacroTagRestrict pvDestination
 )
 {
     const __m256i memoryAtIndex0 =
@@ -134,8 +133,8 @@ void ogBsPvMemoryCopy32Byte256Bit_Avx_UnalignedDestination(
 }
 
 OgMacroGnuAttribute(always_inline, target("avx")) OgMacroMsvc(__forceinline) static inline
-void ogBsPvMemoryCopy64Byte512Bit_Avx_UnalignedDestination(
-    OgPCVoid OgMacroSinceC99(restrict) pcvSource, OgPVoid OgMacroSinceC99(restrict) pvDestination
+void ogPvBsMemoryCopy64Byte512Bit_Avx_UnalignedDestination(
+    OgPCVoid OgMacroTagRestrict pcvSource, OgPVoid OgMacroTagRestrict pvDestination
 )
 {
     const __m256i memoryAtIndex0 =
@@ -146,8 +145,8 @@ void ogBsPvMemoryCopy64Byte512Bit_Avx_UnalignedDestination(
     _mm256_storeu_si256(OgMacroReinterpretCast(__m256i *, pvDestination) + 1, memoryAtIndex1);
 }
 OgMacroGnuAttribute(always_inline, target("avx")) OgMacroMsvc(__forceinline) static inline
-void ogBsPvMemoryCopy128Byte1024Bit_Avx_UnalignedDestination(
-    OgPCVoid OgMacroSinceC99(restrict) pcvSource, OgPVoid OgMacroSinceC99(restrict) pvDestination
+void ogPvBsMemoryCopy128Byte1024Bit_Avx_UnalignedDestination(
+    OgPCVoid OgMacroTagRestrict pcvSource, OgPVoid OgMacroTagRestrict pvDestination
 )
 {
     const __m256i memoryAtIndex0 =
@@ -165,8 +164,8 @@ void ogBsPvMemoryCopy128Byte1024Bit_Avx_UnalignedDestination(
 }
 
 OgMacroGnuAttribute(always_inline, target("avx")) OgMacroMsvc(__forceinline) static inline
-void ogBsPvMemoryCopy256Byte2048Bit_Avx_UnalignedDestination(
-    OgPCVoid OgMacroSinceC99(restrict) pcvSource, OgPVoid OgMacroSinceC99(restrict) pvDestination
+void ogPvBsMemoryCopy256Byte2048Bit_Avx_UnalignedDestination(
+    OgPCVoid OgMacroTagRestrict pcvSource, OgPVoid OgMacroTagRestrict pvDestination
 )
 {
     const __m256i memoryAtIndex0 =
@@ -195,9 +194,9 @@ void ogBsPvMemoryCopy256Byte2048Bit_Avx_UnalignedDestination(
     _mm256_storeu_si256(OgMacroReinterpretCast(__m256i *, pvDestination) + 7, memoryAtIndex7);
 }
 OgMacroGnuAttribute(always_inline, target("avx")) OgMacroMsvc(__forceinline) static inline
-void ogBsPvMemoryCopy256Byte2048Bit_Avx_UnalignedDestination_Prefetch(
-    OgPCVoid OgMacroSinceC99(restrict) pcvSource,
-    OgPVoid OgMacroSinceC99(restrict) pvDestination,
+void ogPvBsMemoryCopy256Byte2048Bit_Avx_UnalignedDestination_Prefetch(
+    OgPCVoid OgMacroTagRestrict pcvSource,
+    OgPVoid OgMacroTagRestrict pvDestination,
     OgPCVoid pcvPrefetchAddress
 )
 {
@@ -228,15 +227,15 @@ void ogBsPvMemoryCopy256Byte2048Bit_Avx_UnalignedDestination_Prefetch(
     _mm256_storeu_si256(OgMacroReinterpretCast(__m256i *, pvDestination) + 7, memoryAtIndex7);
 }
 void OgBsMemoryUnsafeCopy_Avx(
-    OgPVoid OgMacroSinceC99(restrict) const pvDestination,
-    OgPCVoid OgMacroSinceC99(restrict) const pcvSource,
+    OgPVoid OgMacroTagRestrict const pvDestination,
+    OgPCVoid OgMacroTagRestrict const pcvSource,
     OgUnsignedIntegerSize const ucCount
 )
 {
     /* 对齐到256位边界 */
-    OgMacroC(register) const OgUnsignedByte *OgMacroSinceC99(restrict) pcbSource =
+    OgMacroC(register) const OgUnsignedByte *OgMacroTagRestrict pcbSource =
         OgMacroReinterpretCast(const OgUnsignedByte *, pcvSource);
-    OgMacroC(register) OgUnsignedByte *OgMacroSinceC99(restrict) pbDestination =
+    OgMacroC(register) OgUnsignedByte *OgMacroTagRestrict pbDestination =
         OgMacroReinterpretCast(OgUnsignedByte *, pvDestination);
     OgMacroC(register) OgUnsignedIntegerSize uCount = ucCount;
 
@@ -252,7 +251,7 @@ void OgBsMemoryUnsafeCopy_Avx(
         /* 以128为单位复制 */
         for(; (uCount >> 9) != 0;)
         {
-            ogBsPvMemoryCopy256Byte2048Bit_Avx_AlignedDestination_Prefetch(
+            ogPvBsMemoryCopy256Byte2048Bit_Avx_AlignedDestination_Prefetch(
                 OgMacroReinterpretCast(OgPCVoid, pcbSource),
                 OgMacroReinterpretCast(OgPVoid, pbDestination),
                 OgMacroReinterpretCast(OgPCVoid, pcbSource + 512)
@@ -263,7 +262,7 @@ void OgBsMemoryUnsafeCopy_Avx(
         }
         if(uCount & 256)
         {
-            ogBsPvMemoryCopy256Byte2048Bit_Avx_AlignedDestination(
+            ogPvBsMemoryCopy256Byte2048Bit_Avx_AlignedDestination(
                 OgMacroReinterpretCast(OgPCVoid, pcbSource),
                 OgMacroReinterpretCast(OgPVoid, pbDestination)
             );
@@ -272,7 +271,7 @@ void OgBsMemoryUnsafeCopy_Avx(
         }
         if(uCount & 128)
         {
-            ogBsPvMemoryCopy128Byte1024Bit_Avx_AlignedDestination(
+            ogPvBsMemoryCopy128Byte1024Bit_Avx_AlignedDestination(
                 OgMacroReinterpretCast(OgPCVoid, pcbSource),
                 OgMacroReinterpretCast(OgPVoid, pbDestination)
             );
@@ -282,7 +281,7 @@ void OgBsMemoryUnsafeCopy_Avx(
         /* 以64为单位复制 */
         if(uCount & 64)
         {
-            ogBsPvMemoryCopy64Byte512Bit_Avx_AlignedDestination(
+            ogPvBsMemoryCopy64Byte512Bit_Avx_AlignedDestination(
                 OgMacroReinterpretCast(OgPCVoid, pcbSource),
                 OgMacroReinterpretCast(OgPVoid, pbDestination)
             );
@@ -292,7 +291,7 @@ void OgBsMemoryUnsafeCopy_Avx(
         /* 以32为单位复制 */
         if(uCount & 32)
         {
-            ogBsPvMemoryCopy32Byte256Bit_Avx_AlignedDestination(
+            ogPvBsMemoryCopy32Byte256Bit_Avx_AlignedDestination(
                 OgMacroReinterpretCast(OgPCVoid, pcbSource),
                 OgMacroReinterpretCast(OgPVoid, pbDestination)
             );
@@ -304,12 +303,10 @@ void OgBsMemoryUnsafeCopy_Avx(
         {
             *OgMacroReinterpretCast(OgUnsignedInteger64 *, pbDestination) =
                 *OgMacroReinterpretCast(const OgUnsignedInteger64 *, pcbSource);
-            pcbSource += 8;
-            pbDestination += 8;
-            *OgMacroReinterpretCast(OgUnsignedInteger64 *, pbDestination) =
-                *OgMacroReinterpretCast(const OgUnsignedInteger64 *, pcbSource);
-            pcbSource += 8;
-            pbDestination += 8;
+            *OgMacroReinterpretCast(OgUnsignedInteger64 *, pbDestination + 8) =
+                *OgMacroReinterpretCast(const OgUnsignedInteger64 *, pcbSource + 8);
+            pcbSource += 16;
+            pbDestination += 16;
         }
         /* 8 字节为单位复制 */
         if(uCount & 8)
@@ -335,8 +332,7 @@ void OgBsMemoryUnsafeCopy_Avx(
         }
         if(uCount & 1)
         {
-            *OgMacroReinterpretCast(OgUnsignedByte *, pbDestination) =
-                *OgMacroReinterpretCast(const OgUnsignedByte *, pcbSource);
+            *pbDestination = *pcbSource;
         }
     }
     else
@@ -344,7 +340,7 @@ void OgBsMemoryUnsafeCopy_Avx(
         /* 以128为单位复制 */
         for(; (uCount >> 9) != 0;)
         {
-            ogBsPvMemoryCopy256Byte2048Bit_Avx_UnalignedDestination_Prefetch(
+            ogPvBsMemoryCopy256Byte2048Bit_Avx_UnalignedDestination_Prefetch(
                 OgMacroReinterpretCast(OgPCVoid, pcbSource),
                 OgMacroReinterpretCast(OgPVoid, pbDestination),
                 OgMacroReinterpretCast(OgPCVoid, pcbSource + 512)
@@ -355,7 +351,7 @@ void OgBsMemoryUnsafeCopy_Avx(
         }
         if(uCount & 256)
         {
-            ogBsPvMemoryCopy256Byte2048Bit_Avx_UnalignedDestination(
+            ogPvBsMemoryCopy256Byte2048Bit_Avx_UnalignedDestination(
                 OgMacroReinterpretCast(OgPCVoid, pcbSource),
                 OgMacroReinterpretCast(OgPVoid, pbDestination)
             );
@@ -364,7 +360,7 @@ void OgBsMemoryUnsafeCopy_Avx(
         }
         if(uCount & 128)
         {
-            ogBsPvMemoryCopy128Byte1024Bit_Avx_UnalignedDestination(
+            ogPvBsMemoryCopy128Byte1024Bit_Avx_UnalignedDestination(
                 OgMacroReinterpretCast(OgPCVoid, pcbSource),
                 OgMacroReinterpretCast(OgPVoid, pbDestination)
             );
@@ -374,7 +370,7 @@ void OgBsMemoryUnsafeCopy_Avx(
         /* 以64为单位复制 */
         if(uCount & 64)
         {
-            ogBsPvMemoryCopy64Byte512Bit_Avx_UnalignedDestination(
+            ogPvBsMemoryCopy64Byte512Bit_Avx_UnalignedDestination(
                 OgMacroReinterpretCast(OgPCVoid, pcbSource),
                 OgMacroReinterpretCast(OgPVoid, pbDestination)
             );
@@ -384,7 +380,7 @@ void OgBsMemoryUnsafeCopy_Avx(
         /* 以32为单位复制 */
         if(uCount & 32)
         {
-            ogBsPvMemoryCopy32Byte256Bit_Avx_UnalignedDestination(
+            ogPvBsMemoryCopy32Byte256Bit_Avx_UnalignedDestination(
                 OgMacroReinterpretCast(OgPCVoid, pcbSource),
                 OgMacroReinterpretCast(OgPVoid, pbDestination)
             );

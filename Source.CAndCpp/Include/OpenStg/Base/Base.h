@@ -70,12 +70,25 @@
 /* StdC23 */
 #if __STDC_VERSION__ >= 202311L
 #define OgMacroSinceC23(Expression) Expression
-#define OgMacroSinceC22Statement(Expression) Expression
+#define OgMacroSinceC23Statement(Expression) Expression
 #define OgMacroC23Attribute(...) [[__VA_ARGS__]]
+#define OgMacroBeforeC23(Expression)
 #else
 #define OgMacroSinceC23(Expression)
 #define OgMacroSinceC23Statement(Expression)
 #define OgMacroC23Attribute(...)
+#define OgMacroBeforeC23(Expression) Expression
+#endif
+
+#if __STDC_VERSION__ < 201112L
+#define OgMacroOnlyC11(Expression)
+#define OgMacroOnlyC11Ex(C11Expression, C23Expression)
+#elif 201112L <= __STDC_VERSION__ && __STDC_VERSION__ < 202311L
+#define OgMacroOnlyC11(Expression) Expression
+#define OgMacroOnlyC11Ex(C11Expression, C23Expression) C11Expression
+#else
+#define OgMacroOnlyC11(Expression)
+#define OgMacroOnlyC11Ex(C11Expression, C23Expression) C23Expression
 #endif
 
 #if !defined OgMacroOptionsEnableNonstandardFixedWidthIntegerTypes
@@ -87,27 +100,31 @@
 #endif
 #endif
 
-#if defined(__cplusplus) && __cplusplus >= 201103L
+#if (defined(__cplusplus) && __cplusplus >= 201103L) || \
+    (defined(__STDC_VERSION__) && __STDC_VERSION__ >= 202311L)
 /* https://en.cppreference.com/cpp/language/alignof */
 /* https://en.cppreference.com/cpp/language/alignas */
 #define OgMacroAlignOf(Expression) alignof(Expression)
 #define OgMacroAlignAs(Expression) alignas(Expression)
+#define OgMacroStaticAssert static_assert
 #elif defined(__STDC_VERSION__) && 201112L <= __STDC_VERSION__ && __STDC_VERSION__ < 202311L
 /* https://en.cppreference.com/c/header/stdalign */
 #define OgMacroAlignOf(Expression) _Alignof(Expression)
 #define OgMacroAlignAs(Expression) _Alignas(Expression)
-#elif defined(__STDC_VERSION__) && __STDC_VERSION__ >= 202311L
-#define OgMacroAlignOf(Expression) alignof(Expression)
-#define OgMacroAlignAs(Expression) alignas(Expression)
-#elif __GNU__
+#define OgMacroStaticAssert _Static_assert
+#elif __GNUC__
 /* REFERENCE https://gcc.gnu.org/onlinedocs/gcc/Alignment.html */
 #define OgMacroAlignOf(Expression) __alignof__(Expression)
 #define OgMacroAlignAs(Expression) __attribute__((aligned(Expression)))
+#define OgMacroStaticAssert(...)
 #elif defined(_MSC_VER)
 /* REFERENCE https://learn.microsoft.com/en-us/cpp/cpp/align-cpp */
+#include <crtdbg.h>
 #define OgMacroAlignOf(Expression) __alignof(Expression)
 #define OgMacroAlignAs(Expression) __declspec(align(Expression))
+#define OgMacroStaticAssert(BooleanExpression, ...) _STATIC_ASSERT((BooleanExpression))
 #endif
+#define OgMacroAlignAsType(Expression) OgMacroAlignAs(OgMacroAlignOf(Expression))
 
 #if defined(_MSC_VER)
 #define OgMacroMsvc(Expression) Expression
@@ -115,18 +132,37 @@
 #define OgMacroGnu(...)
 #define OgMacroGnuAttribute(...)
 #define OgMacroAlwaysInline __forceinline
+#define OgMacroTagRestrict __declspec(restrict)
+#define OgMacroTagThreadLocal __declspec(thread)
+#define OgMacroTagNoReturn __declspec(noreturn)
 #elif defined(__GNUC__) || defined(__clang__)
 #define OgMacroMsvc(Expression)
 #define OgMacroMsvcDeclspec(Expression)
 #define OgMacroGnu(...) __VA_ARGS__
 #define OgMacroGnuAttribute(...) __attribute__((__VA_ARGS__))
 #define OgMacroAlwaysInline __attribute__((__always_inline__))
+#define OgMacroTagRestrict __restrict__
+#define OgMacroTagThreadLocal __thread
+#define OgMacroTagNoReturn __attribute__((noreturn))
 #else
 #define OgMacroMsvc(...)
 #define OgMacroMsvcDeclspec(Expression)
 #define OgMacroGnu(...)
 #define OgMacroGnuAttribute(...)
 #define OgMacroAlwaysInline
+#define OgMacroTagRestrict OgMacroSinceC99(restrict)
+#define OgMacroTagThreadLocal OgMacroOnlyC11Ex(_Thread_local, thread_local)
+#define OgMacroTagNoReturn OgMacroOnlyC11Ex(_Noreturn, [[noreturn]])
+#endif
+
+#if !defined(OgMacroTagRestrict)
+#define OgMacroTagRestrict OgMacroSinceC11(restrict)
+#endif
+
+#if defined(__clang__)
+#define OgMacroClangCompilerAttribute(Expression) Expression
+#else
+#define OgMacroClangCompilerAttribute(Expression)
 #endif
 
 #if defined(__cplusplus)
@@ -154,12 +190,24 @@
 #endif
 
 #if defined(__cplusplus) && __cplusplus >= 201103L
-#define OgNullPtr nullptr
+#define OgNullptr nullptr
 #elif defined(__cplusplus)
-#define OgNullPtr 0L
+#define OgNullptr 0L
 #else
-#define OgNullPtr ((OgPVoid)0)
+#define OgNullptr ((OgPVoid)0)
 #endif
+
+#if defined(__cplusplus) && __cplusplus >= 201103L
+#define OgMacroSinceCpp11(...) __VA_ARGS__
+#else
+#define OgMacroSinceCpp11(...)
+#endif
+
+#define OgStatementHasFlag(Value, Flag) (((Value) & (Flag)) == (Flag))
+#define OgStatementSetEmunFlag(Variable, Flag) ((*((unsigned int *)(&(Variable)))) = (Flag))
+#define OgStatementIfSwitch(IfConditionExpression, SwitchExpression) \
+    if((IfConditionExpression)) \
+        switch((SwitchExpression))
 
 OgMacroCBlockBegin
 

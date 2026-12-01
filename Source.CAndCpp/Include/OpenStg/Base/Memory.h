@@ -51,13 +51,13 @@ enum OgBsMemoryManipulationException
  *
  * @note Both 'pcvSource' and 'pvDestination' are interpreted as arrays of `OgUnsignedByte`
  *
- * @param pvDestination Pointer of the object to copy to.
+ * @param[out] pvDestination Pointer of the object to copy to.
  * @param uDestinationSize Max number of bytes to modify in the destination (typically the size of
  * the destination object)
- * @param pcvSource Pointer of the object to copy form.
+ * @param[in] pcvSource Pointer of the object to copy form.
  * @param uCount Number of bytes to copy.
  *
- * @return Return a value to indicate what went wrong,
+ * @return Return a value to indicate what went wrong.
  * @retval OgBsMemManExcNone No exception.
  * @retval OgBsMemManExcNullParameter `pvDestination` or `pcvSource` is null.
  * @retval OgBsMemManExcInvalidParameter The value in `uDestinationSize` or `uCount` is either 0
@@ -66,14 +66,13 @@ enum OgBsMemoryManipulationException
  * space.
  * @author IceThorn
  */
-extern
+OgMacroGnuAttribute(nothrow) OgMacroMsvcDeclspec(nothrow) extern
 enum OgBsMemoryManipulationException OgBsMemoryCopy(
     OgPVoid pvDestination,
     OgUnsignedIntegerSize uDestinationSize,
     OgPCVoid pcvSource,
     OgUnsignedIntegerSize uCount
 );
-
 
 OgMacroCBlockEnd
 

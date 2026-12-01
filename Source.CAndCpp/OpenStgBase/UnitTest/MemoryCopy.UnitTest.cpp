@@ -6,9 +6,9 @@
 #include <stdlib.h>
 #include <OpenStg/Base/More/Memory.h>
 
-constexpr inline size_t uSourceBufferLength = 128 * 1024 * 1024 ;
+constexpr inline size_t uSourceBufferLength = 128 * 1024 * 1024;
 constexpr inline size_t uDestinationBufferLength =
-    128 * 1024 * 1024 + OgMacroAlignOf(OgUIntPtr) + 1;
+    uSourceBufferLength + OgMacroAlignOf(OgUIntPtr) + 1;
 constexpr inline int seed = 114514;
 
 /*
@@ -23,16 +23,17 @@ TEST_CASE(
 )
 {
     OgUnsignedByte *pbSource = OgMacroReinterpretCast(
-        OgUnsignedByte *, aligned_alloc(OgMacroAlignOf(OgUnsignedInteger64) * 4, uSourceBufferLength)
+        OgUnsignedByte *,
+        aligned_alloc(OgMacroAlignOf(OgUnsignedInteger64) * 4, uSourceBufferLength)
     );
     OgUnsignedByte *pbDestination = OgMacroReinterpretCast(
         OgUnsignedByte *,
         aligned_alloc(OgMacroAlignOf(OgUnsignedInteger64) * 4, uDestinationBufferLength)
     );
-    const struct OgBsStMemoryUnsafeCopy *rgst = OgNullPtr;
+    const struct OgBsStMemoryUnsafeCopy *rgst = OgNullptr;
     OgUnsignedIntegerSize uLength = 0;
-    OgBsMoreMemoryCopyGetList(&rgst, &uLength);
-    if(pbSource == OgNullPtr || pbDestination == OgNullPtr)
+    OgBsMoreMemoryUnsafeCopy(&rgst, &uLength);
+    if(pbSource == OgNullptr || pbDestination == OgNullptr)
     {
         REQUIRE(false);
         return;
@@ -49,21 +50,14 @@ TEST_CASE(
     }
     for(const auto &st : sst)
     {
-        // if(std::string_view(st.szName) == "OgBsMemoryUnsafeCopy_Simple")
-        // {
-        //     continue;
-        // }
         for(size_t uOffset = 0; uOffset < OgMacroAlignOf(OgUIntPtr); ++uOffset)
         {
             std::span<OgUnsignedByte> sOffsetDestination =
                 sDestination.subspan(uOffset, uSourceBufferLength);
-            BENCHMARK(std::format("fun:{};Offset:{}", st.szName, uOffset))
-            {
-                st.fn(
-                    OgMacroReinterpretCast(OgPVoid, sOffsetDestination.data()), sSource.data(),
-                    sOffsetDestination.size()
-                );
-            };
+            st.fn(
+                OgMacroReinterpretCast(OgPVoid, sOffsetDestination.data()), sSource.data(),
+                sOffsetDestination.size()
+            );
             REQUIRE(sOffsetDestination.size() == sSource.size());
             REQUIRE(
                 memcmp(sSource.data(), sOffsetDestination.data(), sOffsetDestination.size()) == 0

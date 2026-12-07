@@ -5,6 +5,8 @@
 #endif
 OgMacroCBlockBegin
 
+/* NOLINTBEGIN(cppcoreguidelines-*) */
+
 struct OgBsStMemoryUnsafeCopy
 {
     void (*const fn)(
@@ -20,5 +22,6 @@ void OgBsMoreMemoryUnsafeCopy(
     OgUnsignedIntegerSize *const puLengthOutput
 );
 
+/* NOLINTEND(cppcoreguidelines-*) */
 OgMacroCBlockEnd
 #endif

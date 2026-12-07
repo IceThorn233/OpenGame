@@ -60,10 +60,10 @@ void OgBsMoreMemoryUnsafeCopy(
  * @date Beijing 2026-11-12 23:04:43
  */
 enum OgBsMemoryManipulationException OgBsMemoryCopy(
-    OgPVoid pvDestination,
-    OgUnsignedIntegerSize uDestinationSize,
-    OgPCVoid pcvSource,
-    OgUnsignedIntegerSize uCount
+    const OgPVoid pvDestination,
+    const OgUnsignedIntegerSize uDestinationSize,
+    const OgPCVoid pcvSource,
+    const OgUnsignedIntegerSize uCount
 )
 {
     if(pvDestination == NULL || pcvSource == NULL)
@@ -79,7 +79,7 @@ enum OgBsMemoryManipulationException OgBsMemoryCopy(
         return OgBsMemManExcInvalidParameter;
     }
     if((uDestinationSize > OgConstantUnsingedIntegerSizeMax) ||
-       (uCount > OgConstantUnsingedIntegerSizeMax))
+        (uCount > OgConstantUnsingedIntegerSizeMax))
     {
         return OgBsMemManExcInvalidParameter;
     }

@@ -14,7 +14,6 @@ option(EnableSse42 "支持 SSE4.2 内建函数及代码生成" TRUE)
 option(EnableAvx "支持 AVX 内建函数及代码生成" FALSE)
 option(EnablePrecompilationHeaders "启用预编译头文件" TRUE)
 option(EnableClient "编译并生成客户端" FALSE)
-option(EnableBenchmark "启用测速" FALSE)
 option(
     EnableNonstandardFixedWidthIntegerTypes
     "<stdint.h> in C99 standard (ISO/IEC 9899:1999) is optional."
@@ -22,11 +21,13 @@ option(
 )
 option(EnableUnitTest "启用单元测试。" TRUE)
 option(EnableAnalyzer "启用静态检测" FALSE)
+option(EnableCpp2xModules "启用标准C++模块" FALSE)
+option(EnableBenchmark "启用测速" FALSE)
 
 find_package(PkgConfig QUIET)
 if(EnableLibdwarf)
     if(CMAKE_VERSION VERSION_GREATER_EQUAL 4.1)
-        cmake_pkg_config(IMPORT libdwarf REQUIRED PREFIX Libdwarf)
+        cmake_pkg_config(IMPORT libdwarf REQUIRED NAME "Libdwarf")
     elseif(PkgConfig_FOUND)
         pkg_check_modules(Libdwarf QUIET IMPORTED_TARGET "libdwarf")
     else()
@@ -62,7 +63,7 @@ if(ThreadLibrary AND NOT (ThreadLibrary STREQUAL "Auto"))
     endif()
     if(ThreadLibrary STREQUAL "McfGThread")
         if(CMAKE_VERSION VERSION_GREATER_EQUAL 4.1)
-            cmake_pkg_config(IMPORT mcfgthread REQUIRED PREFIX "McfGThread")
+            cmake_pkg_config(IMPORT mcfgthread REQUIRED NAME "McfGThread")
         elseif(PkgConfig_FOUND)
             pkg_check_modules(
                 McfGThread
@@ -82,7 +83,7 @@ if(ThreadLibrary AND NOT (ThreadLibrary STREQUAL "Auto"))
 else()
     find_package(Threads)
     if(CMAKE_VERSION VERSION_GREATER_EQUAL 4.1)
-        cmake_pkg_config(IMPORT mcfgthread QUIET PREFIX "McfGThread")
+        cmake_pkg_config(IMPORT mcfgthread QUIET NAME "McfGThread")
     elseif(PkgConfig_FOUND)
         pkg_check_modules(McfGThread QUIET IMPORTED_TARGET "mcfgthread")
     endif()
@@ -122,10 +123,12 @@ message(STATUS "\tThreadLibrary=${ThreadLibrary}")
 message(STATUS "\tEnableSseAndSse2=${EnableSseAndSse2}")
 message(STATUS "\tEnableSse42=${EnableSse42}")
 message(STATUS "\tEnableAvx=${EnableAvx}")
-message(STATUS "\tEnablePrecompilationHeaders=${EnablePrecompilationHeaders}")
 message(STATUS "\tIsBigEndian=${IsBigEndian}")
 message(STATUS "\tEnableUnitTest=${EnableUnitTest}")
 message(STATUS "\tEnableAnalyzer=${EnableAnalyzer}")
+message(STATUS "\tEnableBenchmark=${EnableBenchmark}")
+message(STATUS "\tEnableCpp2xModules=${EnableCpp2xModules}")
+message(STATUS "\tEnablePrecompilationHeaders=${EnablePrecompilationHeaders}")
 
 add_library(OpenStgBase SHARED)
 target_sources(
@@ -216,6 +219,8 @@ target_compile_options(
         "$<$<AND:$<CXX_COMPILER_ID:Clang>,$<COMPILE_LANGUAGE:CXX>>:-Wregister>"
         "$<$<AND:$<C_COMPILER_ID:GNU>,$<BOOL:${EnableAnalyzer}>>:-fanalyzer;-Wanalyzer-allocation-size;-Wanalyzer-null-dereference>"
         "$<$<AND:$<C_COMPILER_ID:GNU>,$<BOOL:${EnableAnalyzer}>>:-Wanalyzer-use-after-free>"
+        "$<$<AND:$<CXX_COMPILER_ID:Clang>,$<COMPILE_LANGUAGE:CXX>>:-fmodules-driver;-fbuiltin-module-map;-fmodules;-fcxx-modules;-Wno-reserved-identifier;-Wno-reserved-module-identifier;-fparse-all-comments>"
+        "$<$<AND:$<CXX_COMPILER_ID:GNU>,$<COMPILE_LANGUAGE:CXX>>:-fmodules;-fmodule-header;--compile-std-module>"
 )
 set_target_properties(
     OpenStgBase
@@ -246,6 +251,15 @@ target_link_libraries(
 target_link_options(
     OpenStgBase PRIVATE "$<$<AND:$<C_COMPILER_ID:Clang,GNU>>:-rdynamic>"
 )
+
+if(EnableClient OR EnableBenchmark)
+    if(CMAKE_VERSION VERSION_GREATER_EQUAL 4.1)
+        cmake_pkg_config(IMPORT popt REQUIRED QUIET NAME "LibPopt")
+    else()
+        pkg_check_modules(LibPopt REQUIRED IMPORTED_TARGET "popt")
+    endif()
+endif()
+
 if(EnableUnitTest)
     find_package(Catch2 3 REQUIRED)
     include(CTest)
@@ -270,13 +284,29 @@ if(EnableUnitTest)
     catch_discover_tests(UnitTest)
 endif()
 if(EnableBenchmark)
+    add_executable(Benchmark)
+    target_link_libraries(Benchmark PRIVATE OpenStgBase PkgConfig::LibPopt)
+    set_target_properties(
+        Benchmark
+        PROPERTIES
+            C_STANDARD
+            11
+            C_STANDARD_REQUIRED
+            TRUE
+            CXX_STANDARD
+            23
+            CXX_STANDARD_REQUIRED
+            TRUE
+            CXX_EXTENSIONS
+            TRUE
+    )
+    target_sources(
+        Benchmark
+        PRIVATE Source.CAndCpp/Benchmark/Main.cpp
+                Source.CAndCpp/OpenStgBase/UnitTest/MemoryCopy.Benchmark.cpp
+    )
 endif()
 if(EnableClient)
-    if(CMAKE_VERSION VERSION_GREATER_EQUAL 4.1)
-        cmake_pkg_config(IMPORT popt REQUIRED PREFIX LibPopt)
-    else()
-        pkg_check_modules(LibPopt REQUIRED IMPORTED_TARGET "popt")
-    endif()
     add_executable(OpenStgClient)
     target_link_libraries(OpenStgClient PRIVATE OpenStgBase PkgConfig::LibPopt)
 endif()

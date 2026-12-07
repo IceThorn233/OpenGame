@@ -1,8 +1,3 @@
-
-/*
- * NOLINTBEGIN(cppcoreguidelines-pro-bounds-pointer-arithmetic,cppcoreguidelines-avoid-magic-numbers)
- */
-
 #if defined(OgMacroOptionsEnableSseAndSse2) && OgMacroOptionsEnableSseAndSse2
 #if defined(_MSC_VER)
 #include <intrin.h>
@@ -17,22 +12,24 @@
 #endif
 #include "Memory.h"
 
-OgMacroGnuAttribute(always_inline, target("sse"), target("sse2"), nonnull(1, 2))
-OgMacroMsvc(__forceinline) static inline
+/* NOLINTBEGIN(cppcoreguidelines-*) */
+
+OgMacroGnuAttribute(always_inline, target("sse"), target("sse2"), nonnull(1, 2), nothrow)
+OgMacroMsvc(__forceinline) OgMacroMsvcDeclspec(nothrow) static inline
 void ogPvBsMemoryCopy16Byte128Bit_SseAndSse2_AlignedDestination(
-    OgPCVoid OgMacroTagRestrict pcvSource, OgPVoid OgMacroTagRestrict pvDestination
-)
+    const OgPCVoid OgMacroTagRestrict pcvSource, const OgPVoid OgMacroTagRestrict pvDestination
+) OgMacroTagNoException
 {
     const __m128i memoryAtIndex0 =
         _mm_load_si128(OgMacroStaticCast(const __m128i *, pcvSource) + 0);
     _mm_store_si128(OgMacroStaticCast(__m128i *, pvDestination) + 0, memoryAtIndex0);
 }
 
-OgMacroGnuAttribute(always_inline, target("sse"), target("sse2"), nonnull(1, 2))
-OgMacroMsvc(__forceinline) static inline
+OgMacroGnuAttribute(always_inline, target("sse"), target("sse2"), nonnull(1, 2), nothrow)
+OgMacroMsvc(__forceinline) OgMacroMsvcDeclspec(nothrow) static inline
 void ogPvBsMemoryCopy32Byte256Bit_SseAndSse2_AlignedDestination(
-    OgPCVoid OgMacroTagRestrict pcvSource, OgPVoid OgMacroTagRestrict pvDestination
-)
+    const OgPCVoid OgMacroTagRestrict pcvSource, const OgPVoid OgMacroTagRestrict pvDestination
+) OgMacroTagNoException
 {
     const __m128i memoryAtIndex0 =
         _mm_load_si128(OgMacroStaticCast(const __m128i *, pcvSource) + 0);
@@ -42,11 +39,11 @@ void ogPvBsMemoryCopy32Byte256Bit_SseAndSse2_AlignedDestination(
     _mm_store_si128(OgMacroStaticCast(__m128i *, pvDestination) + 1, memoryAtIndex1);
 }
 
-OgMacroGnuAttribute(always_inline, target("sse"), target("sse2"), nonnull(1, 2))
-OgMacroMsvc(__forceinline) static inline
+OgMacroGnuAttribute(always_inline, target("sse"), target("sse2"), nonnull(1, 2), nothrow)
+OgMacroMsvc(__forceinline) OgMacroMsvcDeclspec(nothrow) static inline
 void ogPvBsMemoryCopy64Byte512Bit_SseAndSse2_AlignedDestination(
-    OgPCVoid OgMacroTagRestrict pcvSource, OgPVoid OgMacroTagRestrict pvDestination
-)
+    const OgPCVoid OgMacroTagRestrict pcvSource, const OgPVoid OgMacroTagRestrict pvDestination
+) OgMacroTagNoException
 {
     const __m128i memoryAtIndex0 =
         _mm_load_si128(OgMacroStaticCast(const __m128i *, pcvSource) + 0);
@@ -62,11 +59,11 @@ void ogPvBsMemoryCopy64Byte512Bit_SseAndSse2_AlignedDestination(
     _mm_store_si128(OgMacroStaticCast(__m128i *, pvDestination) + 3, memoryAtIndex3);
 }
 
-OgMacroGnuAttribute(always_inline, target("sse"), target("sse2"), nonnull(1, 2))
-OgMacroMsvc(__forceinline) static inline
+OgMacroGnuAttribute(always_inline, target("sse"), target("sse2"), nonnull(1, 2), nothrow)
+OgMacroMsvc(__forceinline) OgMacroMsvcDeclspec(nothrow) static inline
 void ogPvBsMemoryCopy128Byte1024Bit_SseAndSse2_AlignedDestination(
-    OgPCVoid OgMacroTagRestrict pcvSource, OgPVoid OgMacroTagRestrict pvDestination
-)
+    const OgPCVoid OgMacroTagRestrict pcvSource, const OgPVoid OgMacroTagRestrict pvDestination
+) OgMacroTagNoException
 {
     const __m128i memoryAtIndex0 = _mm_load_si128(OgMacroStaticCast(const __m128i *, pcvSource));
     const __m128i memoryAtIndex1 =
@@ -93,13 +90,13 @@ void ogPvBsMemoryCopy128Byte1024Bit_SseAndSse2_AlignedDestination(
     _mm_store_si128(OgMacroReinterpretCast(__m128i *, pvDestination) + 7, memoryAtIndex7);
 }
 
-OgMacroGnuAttribute(always_inline, target("sse"), target("sse2"), nonnull(1, 2))
-OgMacroMsvc(__forceinline) static inline
+OgMacroGnuAttribute(always_inline, target("sse"), target("sse2"), nonnull(1, 2), nothrow)
+OgMacroMsvc(__forceinline) OgMacroMsvcDeclspec(nothrow) static inline
 void ogPvBsMemoryCopy128Byte1024Bit_SseAndSse2_AlignedDestination_Prefetch(
-    OgPCVoid OgMacroTagRestrict pcvSource,
-    OgPVoid OgMacroTagRestrict pvDestination,
-    OgPCVoid pcvPrefetchAddress
-)
+    const OgPCVoid OgMacroTagRestrict pcvSource,
+    const OgPVoid OgMacroTagRestrict pvDestination,
+    const OgPCVoid pcvPrefetchAddress
+) OgMacroTagNoException
 {
     const __m128i memoryAtIndex0 =
         _mm_load_si128(OgMacroStaticCast(const __m128i *, pcvSource) + 0);
@@ -127,22 +124,22 @@ void ogPvBsMemoryCopy128Byte1024Bit_SseAndSse2_AlignedDestination_Prefetch(
     _mm_store_si128(OgMacroReinterpretCast(__m128i *, pvDestination) + 6, memoryAtIndex6);
     _mm_store_si128(OgMacroReinterpretCast(__m128i *, pvDestination) + 7, memoryAtIndex7);
 }
-OgMacroGnuAttribute(always_inline, target("sse"), target("sse2"), nonnull(1, 2))
-OgMacroMsvc(__forceinline) static inline
+OgMacroGnuAttribute(always_inline, target("sse"), target("sse2"), nonnull(1, 2), nothrow)
+OgMacroMsvc(__forceinline) OgMacroMsvcDeclspec(nothrow) static inline
 void ogPvBsMemoryCopy16Byte128Bit_SseAndSse2_UnalignedDestination(
     OgPCVoid OgMacroTagRestrict pcvSource, OgPVoid OgMacroTagRestrict pvDestination
-)
+) OgMacroTagNoException
 {
     const __m128i memoryAtIndex0 =
         _mm_load_si128(OgMacroStaticCast(const __m128i *, pcvSource) + 0);
     _mm_storeu_si128(OgMacroStaticCast(__m128i *, pvDestination) + 0, memoryAtIndex0);
 }
 
-OgMacroGnuAttribute(always_inline, target("sse"), target("sse2"), nonnull(1, 2))
-OgMacroMsvc(__forceinline) static inline
+OgMacroGnuAttribute(always_inline, target("sse"), target("sse2"), nonnull(1, 2), nothrow)
+OgMacroMsvc(__forceinline) OgMacroMsvcDeclspec(nothrow) static inline
 void ogPvBsMemoryCopy32Byte256Bit_SseAndSse2_UnalignedDestination(
     OgPCVoid OgMacroTagRestrict pcvSource, OgPVoid OgMacroTagRestrict pvDestination
-)
+) OgMacroTagNoException
 {
     const __m128i memoryAtIndex0 = _mm_load_si128(OgMacroStaticCast(const __m128i *, pcvSource));
     const __m128i memoryAtIndex1 =
@@ -151,11 +148,11 @@ void ogPvBsMemoryCopy32Byte256Bit_SseAndSse2_UnalignedDestination(
     _mm_storeu_si128(OgMacroStaticCast(__m128i *, pvDestination) + 1, memoryAtIndex1);
 }
 
-OgMacroGnuAttribute(always_inline, target("sse"), target("sse2"), nonnull(1, 2))
-OgMacroMsvc(__forceinline) static inline
+OgMacroGnuAttribute(always_inline, target("sse"), target("sse2"), nonnull(1, 2), nothrow)
+OgMacroMsvc(__forceinline) OgMacroMsvcDeclspec(nothrow) static inline
 void ogPvBsMemoryCopy64Byte512Bit_SseAndSse2_UnalignedDestination(
     OgPCVoid OgMacroTagRestrict pcvSource, OgPVoid OgMacroTagRestrict pvDestination
-)
+) OgMacroTagNoException
 {
     const __m128i memoryAtIndex0 =
         _mm_load_si128(OgMacroStaticCast(const __m128i *, pcvSource) + 0);
@@ -171,13 +168,13 @@ void ogPvBsMemoryCopy64Byte512Bit_SseAndSse2_UnalignedDestination(
     _mm_storeu_si128(OgMacroStaticCast(__m128i *, pvDestination) + 3, memoryAtIndex3);
 }
 
-OgMacroGnuAttribute(always_inline, target("sse"), target("sse2"), nonnull(1, 2))
-OgMacroMsvc(__forceinline) static inline
+OgMacroGnuAttribute(always_inline, target("sse"), target("sse2"), nonnull(1, 2), nothrow)
+OgMacroMsvc(__forceinline) OgMacroMsvcDeclspec(nothrow) static inline
 void ogPvBsMemoryCopy128Byte1024Bit_SseAndSse2_UnalignedDestination_Prefetch(
     OgPCVoid OgMacroTagRestrict pcvSource,
     OgPVoid OgMacroTagRestrict pvDestination,
     OgPCVoid pcvPrefetchAddress
-)
+) OgMacroTagNoException
 {
     const __m128i memoryAtIndex0 = _mm_load_si128(OgMacroStaticCast(const __m128i *, pcvSource));
     const __m128i memoryAtIndex1 =
@@ -204,11 +201,11 @@ void ogPvBsMemoryCopy128Byte1024Bit_SseAndSse2_UnalignedDestination_Prefetch(
     _mm_storeu_si128(OgMacroReinterpretCast(__m128i *, pvDestination) + 6, memoryAtIndex6);
     _mm_storeu_si128(OgMacroReinterpretCast(__m128i *, pvDestination) + 7, memoryAtIndex7);
 }
-OgMacroGnuAttribute(always_inline, target("sse"), target("sse2"), nonnull(1, 2))
-OgMacroMsvc(__forceinline) static inline
+OgMacroGnuAttribute(always_inline, target("sse"), target("sse2"), nonnull(1, 2), nothrow)
+OgMacroMsvc(__forceinline) OgMacroMsvcDeclspec(nothrow) static inline
 void ogPvBsMemoryCopy128Byte1024Bit_SseAndSse2_UnalignedDestination(
     OgPCVoid OgMacroTagRestrict pcvSource, OgPVoid OgMacroTagRestrict pvDestination
-)
+) OgMacroTagNoException
 {
     const __m128i memoryAtIndex0 = _mm_load_si128(OgMacroStaticCast(const __m128i *, pcvSource));
     const __m128i memoryAtIndex1 =
@@ -239,7 +236,7 @@ void OgBsMemoryUnsafeCopy_SseAndSse2(
     OgPVoid OgMacroTagRestrict const pvDestination,
     OgPCVoid OgMacroTagRestrict const pcvSource,
     OgUnsignedIntegerSize const ucCount
-)
+) OgMacroTagNoException
 {
     OgMacroC(register) const OgUnsignedByte *OgMacroTagRestrict pcbSource =
         OgMacroReinterpretCast(const OgUnsignedByte *, pcvSource);
@@ -390,6 +387,5 @@ void OgBsMemoryUnsafeCopy_SseAndSse2(
     }
 }
 #endif
-/*
- * NOLINTEND(cppcoreguidelines-pro-bounds-pointer-arithmetic,cppcoreguidelines-avoid-magic-numbers)
- */
+
+/* NOLINTEND(cppcoreguidelines-*) */

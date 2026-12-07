@@ -69,7 +69,8 @@
                 "ThreadLibrary": "Pthread",
                 "EnableSseAndSse2": true,
                 "EnableSse42": true,
-                "EnableAvx": true
+                "EnableAvx": true,
+                "EnableBenchmark": true
             }
         },
         {
@@ -90,6 +91,30 @@
                 "EnableSseAndSse2": true,
                 "EnableSse42": true,
                 "EnableAvx": true,
+                "EnableBenchmark": true,
+                "CMAKE_LINKER_TYPE": "LLD"
+            }
+        },
+        {
+            "name": "Unixlike-all-llvm-dbg",
+            "inherits": [],
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build",
+            "displayName": "Unixlike system-Enable All-LLVM toolchain",
+            "cacheVariables": {
+                "EnableLibdwarf": true,
+                "EnableUnicode": true,
+                "EnableUnitTest": true,
+                "EnableNonstandardFixedWidthIntegerTypes": true,
+                "EnablePrecompilationHeaders": true,
+                "LoaderArchitecture": "MicrokernelLike",
+                "ThreadLibrary": "Pthread",
+                "EnableSseAndSse2": true,
+                "EnableSse42": true,
+                "EnableAvx": true,
+                "EnableBenchmark": true,
+                "CMAKE_EXPORT_COMPILE_COMMANDS": true,
+                "CMAKE_BUILD_TYPE": "Debug",
                 "CMAKE_LINKER_TYPE": "LLD"
             }
         }

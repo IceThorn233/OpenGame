@@ -12,10 +12,12 @@
 #include "Benchmark.h"
 #endif
 
+/* NOLINTBEGIN(cppcoreguidelines-*) */
 OgMacroGnuAttribute(nothrow, visibility("hidden")) OgMacroMsvcDeclspec(nothrow) extern
-enum OgBsBenchmarkException ogPvBsBenchmarkTimerCreateImplementedWithTimes(
-    struct ogPvBsStPosixBenckmarkTimer *const OgMacroTagRestrict pstTimer,
+enum OgBsBenchmarkException ogPvBsBenchmarkTimerCreate_ImplementedWithTimes(
+    struct ogPvBsPosixBenckmarkTimer *const OgMacroTagRestrict pstTimer,
     enum OgBsBenchmarkCreateOptions ufCreateOptions,
     const OgPVoid pvAddtionalData
 );
+/* NOLINTEND(cppcoreguidelines-*) */
 #endif

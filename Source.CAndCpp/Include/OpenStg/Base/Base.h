@@ -4,6 +4,7 @@
  * @author IceThorn
  * @since Beijing 2026-11-12 19:24:30
  */
+/* NOLINTBEGIN(cppcoreguidelines-*) */
 
 #if !defined(OgBaseMacroHeaderTagBase)
 #define OgBaseMacroHeaderTagBase 1
@@ -155,6 +156,10 @@
 #define OgMacroTagNoReturn OgMacroOnlyC11Ex(_Noreturn, [[noreturn]])
 #endif
 
+#define OgMacroTagNoException OgMacroCpp(noexcept)
+#define OgMacroBooleanToString(Expression) \
+    ((OgMacroStaticCast(bool, Expression)) ? "true" : "false")
+
 #if !defined(OgMacroTagRestrict)
 #define OgMacroTagRestrict OgMacroSinceC11(restrict)
 #endif
@@ -204,7 +209,8 @@
 #endif
 
 #define OgStatementHasFlag(Value, Flag) (((Value) & (Flag)) == (Flag))
-#define OgStatementSetEmunFlag(Variable, Flag) ((*((unsigned int *)(&(Variable)))) = (Flag))
+#define OgStatementSetEmunFlag(Variable, Flag) \
+    ((*OgMacroReinterpretCast(unsigned int *, &(Variable))) = (Flag))
 #define OgStatementIfSwitch(IfConditionExpression, SwitchExpression) \
     if((IfConditionExpression)) \
         switch((SwitchExpression))
@@ -280,6 +286,8 @@ typedef const uint32_t OgConstantUtf32Character, *OgConstantUtf32String;
 typedef uint32_t OgUtf32Character, *OgUtf32String;
 #endif
 #endif
+
+/* NOLINTEND(cppcoreguidelines-*) */
 
 OgMacroCBlockEnd
 #endif

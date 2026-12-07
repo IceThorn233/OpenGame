@@ -1,7 +1,3 @@
-/*
- * NOLINTBEGIN(cppcoreguidelines-pro-bounds-pointer-arithmetic,cppcoreguidelines-avoid-magic-numbers)
- */
-
 #if (defined(OgMacroOptionsEnableAvx) && OgMacroOptionsEnableAvx) && (defined(__AVX__) && __AVX__)
 #if defined(_MSC_VER)
 #include <intrin.h>
@@ -16,6 +12,8 @@
 #endif
 #include "Memory.h"
 /* Aligned */
+
+/* NOLINTBEGIN(cppcoreguidelines-*) */
 
 OgMacroGnuAttribute(always_inline, target("avx")) OgMacroMsvc(__forceinline) static inline
 void ogPvBsMemoryCopy32Byte256Bit_Avx_AlignedDestination(
@@ -230,7 +228,7 @@ void OgBsMemoryUnsafeCopy_Avx(
     OgPVoid OgMacroTagRestrict const pvDestination,
     OgPCVoid OgMacroTagRestrict const pcvSource,
     OgUnsignedIntegerSize const ucCount
-)
+) OgMacroTagNoException
 {
     /* 对齐到256位边界 */
     OgMacroC(register) const OgUnsignedByte *OgMacroTagRestrict pcbSource =
@@ -400,6 +398,4 @@ void OgBsMemoryUnsafeCopy_Avx(
 }
 #endif
 
-/*
- * NOLINTEND(cppcoreguidelines-pro-bounds-pointer-arithmetic,cppcoreguidelines-avoid-magic-numbers)
- */
+/* NOLINTEND(cppcoreguidelines-*) */

@@ -13,11 +13,13 @@
 #include <immintrin.h>
 #endif
 
+/* NOLINTBEGIN(cppcoreguidelines-*) */
+
 void OgBsMemoryUnsafeCopy_Simple(
     OgPVoid OgMacroTagRestrict const pvDestination,
     OgPCVoid OgMacroTagRestrict const pcvSource,
     OgUnsignedIntegerSize const ucCount
-)
+) OgMacroTagNoException
 {
     OgUnsignedByte *OgMacroTagRestrict const pbDestination =
         OgMacroStaticCast(OgUnsignedByte *, pvDestination);
@@ -28,3 +30,5 @@ void OgBsMemoryUnsafeCopy_Simple(
         pbDestination[uIndex] = pcbSource[uIndex];
     }
 }
+
+/* NOLINTEND(cppcoreguidelines-*) */

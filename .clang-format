@@ -118,21 +118,8 @@ AttributeMacros:
   - OgMacroSinceC23
   - OgMacroCpp11
   - OgMacroC23Attribute
-
-# Macros:
-  # - OgMacroSinceAnsiC(Expression)= Expression
-  # - OgMacroSinceC95(Expression)= Expression
-  # - OgMacroSinceC99(Expression)= Expression
-  # - OgMacroSinceC11(Expression)= Expression
-  # - OgMacroSinceC17(Expression)= Expression
-  # - OgMacroSinceC23(Expression)= Expression
-  # - OgMacroC23Attribute(Expression)=[[Expression]]
-  # - OgMacroMsvc(Expression)= Expression
-  # - OgMacroGnuAttribute(Arg0)=__attribute__((Arg0))
-  # - OgMacroGnuAttribute(Arg0,Arg1)=__attribute__((Arg0,Arg1))
-  # - OgMacroGnuAttribute(Arg0,Arg1,Arg2)=__attribute__((Arg0,Arg1,Arg2))
-  # - OgMacroGnuAttribute(Arg0,Arg1,Arg2,Arg3)=__attribute__((Arg0,Arg1,Arg2,Arg3))
-  # - OgMacroGnuAttribute(Arg0,Arg1,Arg2,Arg3,Arg4)=__attribute__((Arg0,Arg1,Arg2,Arg3,Arg4))
+  - OgMcrPvRelease
+  - OgMcrPvDebug
 
 IfMacros:
   - OgStatementIfSwitch

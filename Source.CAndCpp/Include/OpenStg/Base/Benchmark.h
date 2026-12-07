@@ -1,10 +1,11 @@
 #if !defined(OgBaseMacroHeaderTagBenckmark)
 #define OgBaseMacroHeaderTagBenckmark 1
-#include "Benchmark.h"
 #if !defined(OgBaseMacroHeaderTagBase)
 #include <OpenStg/Base/Base.h>
 #endif
 OgMacroCBlockBegin
+
+/* NOLINTBEGIN(cppcoreguidelines-*) */
 
 /**
  * @enum OgBsBenckmarkException
@@ -68,6 +69,7 @@ enum OgBsBenchmarkCreateOptions
     OgBsBmCOptTimedTargetThread = 0x00000001,
     OgBsBmCOptTimedTargetProcess = 0x00000002,
     OgBsBmCOptTimedTargetMonotonic = 0x00000003,
+    OgBsBmCOptTimedTargetRealtime = 0x00000004,
     OgBsBmCOptTimedSubjectOnlyRealTime = 0x00000010,
     OgBsBmCOptTimedSubjectBothUserModeAndKernalMode = 0x00000020,
     OgBsBmCOptImplementedByUser = 0x00000000,
@@ -81,6 +83,11 @@ enum OgBsBenchmarkCreateOptions
      */
     OgBsBmCOptRecursiveSuspendAndResume = 0x00010000,
     /**
+     * @var OgBsBenchmarkOptions OgBsBmCOptStartOnCreate
+     * @brief Suspend and Resume is recursive.
+     */
+    OgBsBmCOptStartOnCreation = 0x00020000,
+    /**
      * @var OgBsBenchmarkOptions OgBsBmOptDefault
      * @brief Default configuration.
      */
@@ -91,9 +98,16 @@ enum OgBsBenchmarkCreateOptions
      */
     OgBsBmCOptAyachiNene = 0x0d000721,
 };
+struct OgBsBenchmarkTimespec
+{
+    OgUnsignedInteger64 u64Seconds;
+    OgUnsignedInteger64 u64Nanoseconds;
+};
+
 enum OgBsBenchmarkOperationOptions
 {
     OgBsBmOpOptNone = 0,
+    OgBsBmOpOptSuspendAtStart = 0x00000001
 };
 #define OgConstantOgBsStBenckmarkTimerDataSize 256
 #define OgConstantOgBsStBenckmarkTimerHiddenVariableSize 8
@@ -116,35 +130,51 @@ enum OgBsBenchmarkException OgBsBenchmarkTimerCreate(
     struct OgBsStBenckmarkTimer *const OgMacroTagRestrict pstTimer,
     const enum OgBsBenchmarkCreateOptions ufTimerOptions,
     const OgPVoid pvAddtionalData
-);
+) OgMacroTagNoException;
 
 OgMacroGnuAttribute(nothrow) OgMacroMsvcDeclspec(nothrow) extern
 enum OgBsBenchmarkException OgBsBenchmarkTimerDestroy(
     struct OgBsStBenckmarkTimer *const OgMacroTagRestrict pstTimer
-);
+) OgMacroTagNoException;
 
 OgMacroGnuAttribute(nothrow) OgMacroMsvcDeclspec(nothrow) extern
 enum OgBsBenchmarkException OgBsBenchmarkTimerStart(
     struct OgBsStBenckmarkTimer *const OgMacroTagRestrict pstTimer,
     enum OgBsBenchmarkOperationOptions ufOperationOptions
-);
+) OgMacroTagNoException;
 
 OgMacroGnuAttribute(nothrow) OgMacroMsvcDeclspec(nothrow) extern
 enum OgBsBenchmarkException OgBsBenchmarkTimerStop(
     struct OgBsStBenckmarkTimer *const OgMacroTagRestrict pstTimer,
     enum OgBsBenchmarkOperationOptions ufOperationOptions
-);
+) OgMacroTagNoException;
 
 OgMacroGnuAttribute(nothrow) OgMacroMsvcDeclspec(nothrow) extern
 enum OgBsBenchmarkException OgBsBenchmarkTimerSuspend(
     struct OgBsStBenckmarkTimer *const OgMacroTagRestrict pstTimer,
     enum OgBsBenchmarkOperationOptions ufOperationOptions
-);
+) OgMacroTagNoException;
 
 OgMacroGnuAttribute(nothrow) OgMacroMsvcDeclspec(nothrow) extern
 enum OgBsBenchmarkException OgBsBenchmarkTimerResume(
     struct OgBsStBenckmarkTimer *const OgMacroTagRestrict pstTimer,
     enum OgBsBenchmarkOperationOptions ufOperationOptions
-);
+) OgMacroTagNoException;
+
+OgMacroGnuAttribute(nothrow) OgMacroMsvcDeclspec(nothrow) extern
+enum OgBsBenchmarkException OgBsBenchmarkTimerGetTotalTime(
+    struct OgBsStBenckmarkTimer *const OgMacroTagRestrict pstTimer,
+    struct OgBsBenchmarkTimespec *const OgMacroTagRestrict pstTimespec,
+    enum OgBsBenchmarkOperationOptions ufOperationOptions
+) OgMacroTagNoException;
+
+OgMacroGnuAttribute(nothrow) OgMacroMsvcDeclspec(nothrow) extern
+enum OgBsBenchmarkException OgBsBenchmarkTimerReset(
+    struct OgBsStBenckmarkTimer *const OgMacroTagRestrict pstTimer,
+    enum OgBsBenchmarkOperationOptions ufOperationOptions
+) OgMacroTagNoException;
 OgMacroCBlockEnd
+
+/* NOLINTEND(cppcoreguidelines-*) */
+
 #endif

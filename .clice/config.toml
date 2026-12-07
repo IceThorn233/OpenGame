@@ -1,2 +1,2 @@
 [[rules]]
-lint = false
+lint = true

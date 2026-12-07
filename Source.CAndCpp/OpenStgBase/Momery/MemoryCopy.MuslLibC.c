@@ -10,9 +10,7 @@
 #include <OpenStg/Base/Memory.h>
 #endif
 
-/*
- * NOLINTBEGIN(cppcoreguidelines-pro-bounds-pointer-arithmetic,cppcoreguidelines-avoid-magic-numbers)
- */
+/* NOLINTBEGIN(cppcoreguidelines-*) */
 
 #if OgMacroOptionsIsBigEndian /* Big endian*/
 #define OgPvMacroShiftToHigherAddress(Number, BytesToShift) ((Number) << ((BytesToShift) * 8))
@@ -32,7 +30,7 @@ void OgBsMemoryUnsafeCopy_FromMuslLibC(
     OgPVoid OgMacroTagRestrict const pvDestination,
     OgPCVoid OgMacroTagRestrict const pcvSource,
     OgUnsignedIntegerSize const ucCount
-)
+) OgMacroTagNoException
 {
     typedef OgUnsignedInteger32 OgMacroGnuAttribute(may_alias) U32;
 
@@ -243,6 +241,4 @@ void OgBsMemoryUnsafeCopy_FromMuslLibC(
     return;
 }
 
-/*
- * NOLINTEND(cppcoreguidelines-pro-bounds-pointer-arithmetic,cppcoreguidelines-avoid-magic-numbers)
- */
+/* NOLINTEND(cppcoreguidelines-*) */

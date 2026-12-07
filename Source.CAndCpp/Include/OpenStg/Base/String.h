@@ -70,10 +70,10 @@ enum OgBsStringManipulationOptions
  * @param pcsString pointer to the null-terminated byte string to be examined
  * @return Return a value to indicate what went wrong.
  */
-extern
+OgMacroGnuAttribute(nothrow) OgMacroMsvcDeclspec(nothrow) extern
 OgUnsignedIntegerSize OgBsNullTerminatedStringGetLength(
     OgConstantString OgMacroTagRestrict pcsString
-);
+) OgMacroTagNoException;
 
 /**
  * Appends a string.
@@ -88,13 +88,13 @@ OgUnsignedIntegerSize OgBsNullTerminatedStringGetLength(
  * @param ufStringManipulationOptions Options of the manipulation.
  * @return Return a value to indicate what went wrong.
  */
-extern
+OgMacroGnuAttribute(nothrow) OgMacroMsvcDeclspec(nothrow) extern
 enum OgBsStringException OgBsNullTerminatedStringAppend(
     OgString psDestination,
     OgUnsignedIntegerSize uDestinationLength,
     OgConstantString pcsSource,
     enum OgBsStringManipulationOptions ufStringManipulationOptions
-);
+) OgMacroTagNoException;
 
 /* extern enum OgBsStringException OgBsStringCopy(); */
 

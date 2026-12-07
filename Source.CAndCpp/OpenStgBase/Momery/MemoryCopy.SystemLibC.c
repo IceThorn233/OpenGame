@@ -14,11 +14,14 @@
 #include <immintrin.h>
 #endif
 
+/* NOLINTBEGIN(cppcoreguidelines-*) */
+
 void OgBsMemoryUnsafeCopy_SystemLibC(
     OgPVoid OgMacroTagRestrict const pvDestination,
     OgPCVoid OgMacroTagRestrict const pcvSource,
     OgUnsignedIntegerSize const ucCount
-)
+) OgMacroTagNoException
 {
     memcpy(pvDestination, pcvSource, ucCount);
 }
+/* NOLINTEND(cppcoreguidelines-*) */

@@ -7,7 +7,7 @@ OgMacroCBlockBegin
 
 /* NOLINTBEGIN(cppcoreguidelines-*) */
 
-struct OgBsStMemoryUnsafeCopy
+struct OgBsMrMemoryUnsafeCopy
 {
     void (*const fn)(
         OgPVoid OgMacroTagRestrict pvDestination,
@@ -17,10 +17,11 @@ struct OgBsStMemoryUnsafeCopy
     const OgConstantString szName;
 };
 
+OgMacroGnuAttribute(nothrow) OgMacroMsvcDeclspec(nothrow) extern
 void OgBsMoreMemoryUnsafeCopy(
-    const struct OgBsStMemoryUnsafeCopy **const pcrgstOutput,
-    OgUnsignedIntegerSize *const puLengthOutput
-);
+    const struct OgBsMrMemoryUnsafeCopy **const pcrgstOutput,
+    OgUnsignedIntegerSize *const puOutputLength
+) OgMacroTagNoException;
 
 /* NOLINTEND(cppcoreguidelines-*) */
 OgMacroCBlockEnd

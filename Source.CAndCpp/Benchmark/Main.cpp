@@ -7,6 +7,7 @@ import std;
 #endif
 #include <OpenStg/Base/Benchmark.h>
 #include <OpenStg/Base/More/Memory.h>
+#include "../OpenStgBase/InlineFunction.h"
 
 constexpr inline size_t c_uSourceBufferLength = 128 * 1024 * 1024;
 /* 这里预留了偏移量 */
@@ -15,9 +16,9 @@ constexpr inline size_t c_uDestinationBufferLength =
 /* 随机数生成种子 */
 constexpr inline OgUnsignedInteger64 c_iSeed = UINT64_C(1145141919810);
 
-[[noreturn]]
+[[noreturn, gnu::noreturn, gnu::nothrow]]
 OgMacroMsvcDeclspec(noreturn) OgMacroMsvcDeclspec(nothrow) OgMacroGnuAttribute(noreturn, nothrow)
-void die(
+void exitWithMessage(
     std::string_view svMessage
 ) noexcept
 {
@@ -51,7 +52,7 @@ int main(
         ),
         lmbdDeleter
     );
-    std::shared_ptr<OgUnsignedByte[]> pbDestination(
+    std::shared_ptr<OgUnsignedByte[]> spbDestination(
         OgMacroReinterpretCast(
             OgUnsignedByte *,
 #if defined(_WIN32)
@@ -64,8 +65,13 @@ int main(
     );
     /* NOLINTEND(cppcoreguidelines-*,cert-err33-c) */
 
+    if(spbSource == OgNullptr || spbDestination == OgNullptr)
+    {
+        exitWithMessage(std::format("No memory."));
+    }
+
     struct OgBsStBenckmarkTimer stBmTimer{};
-    const struct OgBsStMemoryUnsafeCopy *rgMemoryUnsafeCopyFunction = OgNullptr;
+    const struct OgBsMrMemoryUnsafeCopy *rgMemoryUnsafeCopyFunction = OgNullptr;
     struct OgBsBenchmarkTimespec stBsTimespec{};
     OgUnsignedIntegerSize uLength = 0;
     size_t uSize = 0;
@@ -79,10 +85,10 @@ int main(
     std::string szTemp{};
     std::string_view szvTemp{};
     std::span<OgUnsignedByte> spSourceSpan(spbSource.get(), c_uSourceBufferLength);
-    std::span<OgUnsignedByte> spDestinationSpan(pbDestination.get(), c_uDestinationBufferLength);
+    std::span<OgUnsignedByte> spDestinationSpan(spbDestination.get(), c_uDestinationBufferLength);
     std::span<OgUnsignedByte> spDestinationSpanWithOffset;
     OgBsMoreMemoryUnsafeCopy(&rgMemoryUnsafeCopyFunction, &uLength);
-    std::span<const struct OgBsStMemoryUnsafeCopy> spMemoryUnsafeCopyFunction(
+    std::span<const struct OgBsMrMemoryUnsafeCopy> spMemoryUnsafeCopyFunction(
         rgMemoryUnsafeCopyFunction, uLength
     );
     memset(OgMacroReinterpretCast(OgPVoid, spSourceSpan.data()), 0, spSourceSpan.size());
@@ -110,11 +116,11 @@ int main(
        );
         err != OgBsBmExcNone)
     {
-        die(std::format("0x{:04x}:{}", (unsigned int)err, "Faild to create timer."));
+        exitWithMessage(std::format("0x{:04x}:{}", (unsigned int)err, "Faild to create timer."));
     }
     if(OgBsBenchmarkTimerStart(&stBmTimer, OgBsBmOpOptSuspendAtStart))
     {
-        die("Faild to start timer.");
+        exitWithMessage("Faild to start timer.");
     }
 
     for(const auto &stMemoryUnsafeCopy : spMemoryUnsafeCopyFunction)
@@ -126,7 +132,7 @@ int main(
             if(auto err = OgBsBenchmarkTimerResume(&stBmTimer, OgBsBmOpOptNone);
                 err != OgBsBmExcNone)
             {
-                die(std::format("0x{:04x}:{}", (unsigned int)err, "Faild to reset timer."));
+                exitWithMessage(std::format("0x{:04x}:{}", (unsigned int)err, "Faild to reset timer."));
             }
             stMemoryUnsafeCopy.fn(
                 OgMacroReinterpretCast(OgPVoid, spDestinationSpanWithOffset.data()),
@@ -135,20 +141,20 @@ int main(
             if(auto err = OgBsBenchmarkTimerSuspend(&stBmTimer, OgBsBmOpOptNone);
                 err != OgBsBmExcNone)
             {
-                die(std::format("0x{:04x}:{}", (unsigned int)err, "Faild to suspend timer."));
+                exitWithMessage(std::format("0x{:04x}:{}", (unsigned int)err, "Faild to suspend timer."));
             }
 
             if(auto err =
                     OgBsBenchmarkTimerGetTotalTime(&stBmTimer, &stBsTimespec, OgBsBmOpOptNone);
                 err != OgBsBmExcNone)
             {
-                die(std::format("0x{:04x}:{}", (unsigned int)err, "Faild to get total time."));
+                exitWithMessage(std::format("0x{:04x}:{}", (unsigned int)err, "Faild to get total time."));
             }
 
             if(auto err = OgBsBenchmarkTimerReset(&stBmTimer, OgBsBmOpOptNone);
                 err != OgBsBmExcNone)
             {
-                die(std::format("0x{:04x}:{}", (unsigned int)err, "Faild to reset timer."));
+                exitWithMessage(std::format("0x{:04x}:{}", (unsigned int)err, "Faild to reset timer."));
             }
             if(auto e = memcmp(
                    OgMacroReinterpretCast(OgPVoid, spDestinationSpanWithOffset.data()),
@@ -177,7 +183,7 @@ int main(
             }
             else
             {
-                die(std::format(
+                exitWithMessage(std::format(
                     "Function {:} is invalid or benchmark program is invalid.",
                     stMemoryUnsafeCopy.szName
                 ));
@@ -186,11 +192,11 @@ int main(
     }
     if(OgBsBenchmarkTimerStop(&stBmTimer, OgBsBmOpOptNone))
     {
-        die("Faild to start timer.");
+        exitWithMessage("Faild to start timer.");
     }
     if(OgBsBenchmarkTimerDestroy(&stBmTimer))
     {
-        die("Faild to start timer.");
+        exitWithMessage("Faild to start timer.");
     }
     for(size_t uIndex = 0; uIndex < rgszvIsAligned.size(); uIndex++)
     {

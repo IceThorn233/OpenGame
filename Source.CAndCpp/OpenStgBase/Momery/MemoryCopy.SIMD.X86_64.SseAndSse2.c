@@ -4,12 +4,6 @@
 #else
 #include <immintrin.h>
 #endif
-#if !defined(OgBaseMacroHeaderTagBase)
-#include <OpenStg/Base/Base.h>
-#endif
-#if !defined(OgBaseMacroHeaderTagMemory)
-#include <OpenStg/Base/Memory.h>
-#endif
 #include "Memory.h"
 
 /* NOLINTBEGIN(cppcoreguidelines-*) */
@@ -349,7 +343,7 @@ void OgBsMemoryUnsafeCopy_SseAndSse2(
                 OgMacroReinterpretCast(OgPCVoid, pcbSource),
                 OgMacroReinterpretCast(OgPVoid, pbDestination)
             );
-            pcbSource += 128, pbDestination += 128;
+            pcbSource += 128, pbDestination += 128, uCount -= 128;
         }
         /* 64 字节为单位复制 */
         if(uCount & 64)
@@ -357,8 +351,7 @@ void OgBsMemoryUnsafeCopy_SseAndSse2(
             ogPvBsMemoryCopy64Byte512Bit_SseAndSse2_UnalignedDestination(
                 OgMacroStaticCast(OgPCVoid, pcbSource), OgMacroStaticCast(OgPVoid, pbDestination)
             );
-            pcbSource += 64;
-            pbDestination += 64;
+            pcbSource += 64, pbDestination += 64, uCount -= 64;
         }
         /* 32 字节为单位复制 */
         if(uCount & 32)
@@ -366,8 +359,7 @@ void OgBsMemoryUnsafeCopy_SseAndSse2(
             ogPvBsMemoryCopy32Byte256Bit_SseAndSse2_UnalignedDestination(
                 OgMacroStaticCast(OgPCVoid, pcbSource), OgMacroStaticCast(OgPVoid, pbDestination)
             );
-            pcbSource += 32;
-            pbDestination += 32;
+            pcbSource += 32, pbDestination += 32, uCount -= 32;
         }
         /* 16 字节为单位复制 */
         if(uCount & 16)
@@ -375,8 +367,7 @@ void OgBsMemoryUnsafeCopy_SseAndSse2(
             ogPvBsMemoryCopy16Byte128Bit_SseAndSse2_UnalignedDestination(
                 OgMacroStaticCast(OgPCVoid, pcbSource), OgMacroStaticCast(OgPVoid, pbDestination)
             );
-            pcbSource += 16;
-            pbDestination += 16;
+            pcbSource += 16, pbDestination += 16, uCount -= 16;
         }
         _mm_sfence();
         for(; uCount != 0; ++pcbSource, ++pbDestination, --uCount)

@@ -1,8 +1,11 @@
-#if !defined(OgBaseMacroHeaderTagBaseMoreMemory)
-#include <OpenStg/Base/More/Memory.h>
-#endif
 #if !defined(OgBaseMacroHeaderTagBase)
 #include <OpenStg/Base/Base.h>
+#endif
+#if !defined(OgBaseMacroHeaderTagMemory)
+#include <OpenStg/Base/Memory.h>
+#endif
+#if !defined(OgBaseMacroHeaderTagBaseMoreMemory)
+#include <OpenStg/Base/More/Memory.h>
 #endif
 
 OgMacroCBlockBegin

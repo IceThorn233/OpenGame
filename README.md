@@ -20,24 +20,6 @@
 > OpenStg.Logic  
 > OpenStg.Network               (Native)  
 > OpenStg.DevelopTools  
-> OpenStg.DevelopTools.Compiler (With Clang and LLVM)  
-> OpenStg.RustBinding.Base  
-> OpenStg.RustBinding.Graphics  
-> OpenStg.RustBinding.Logic  
-> OpenStg.RustBinding.Network  
-> OpenStg.DotnetBinding.Base  
-> OpenStg.DotnetBinding.Graphics  
-> OpenStg.DotnetBinding.Logic  
-> OpenStg.DotnetBinding.Network  
-> OpenStg.ZigBinding.Base       (Laest,脱离zig标准库)  
-> OpenStg.ZigBinding.Graphics  
-> OpenStg.ZigBinding.Logic  
-> OpenStg.ZigBinding.Network  
-> OpenStgPlusPlus               (C++ 20)  
-> OpenStgPlusPlus.Base  
-> OpenStgPlusPlus.Graphics  
-> OpenStgPlusPlus.Logic  
-> OpenStgPlusPlus.Network  
 
 ## ~~获奖感言~~
 
@@ -97,3 +79,9 @@ pacman -S mingw-w64-clang-x86_64-sdl3{,-{image,ttf,mixer}}
 > 制作一个三段式简易长矛
 > 出去玩，出去玩。  
 > 何意味
+
+## 参考 / REFERENCE
+
+> [MuslLibC](https://git.musl-libc.org/cgit/musl)
+> [X86_64 SIMD Memcpy](https://github.com/skywind3000/FastMemcpy)
+> [X86_64 SIMD Strlen](https://github.com/shines77/strlen_fast)

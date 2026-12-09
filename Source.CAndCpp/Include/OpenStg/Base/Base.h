@@ -24,7 +24,6 @@
 
 #if __STDC_VERSION__ >= 201112L
 /* StdC11 */
-#include <uchar.h>
 #include <stdalign.h>
 #endif
 #if __STDC_VERSION__ >= 201710L
@@ -32,6 +31,10 @@
 #endif
 #if __STDC_VERSION__ >= 202311L
 /* StdC23 */
+#endif
+
+#if __STDC_VERSION__ >= 201112L && __STDC_VERSION__ < 202311L
+#include <stdalign.h>
 #endif
 
 #define OgMacroSinceAnsiC(Expression) Expression
@@ -90,6 +93,12 @@
 #else
 #define OgMacroOnlyC11(Expression)
 #define OgMacroOnlyC11Ex(C11Expression, C23Expression) C23Expression
+#endif
+
+#if __STDC_VERSION__ >= 201112L || __cplusplus >= 201103L
+#define OgMacroSinceC11OrCpp11(Expression) Expression
+#else
+#define OgMacroSinceC11OrCpp11(Expression)
 #endif
 
 #if !defined OgMacroOptionsEnableNonstandardFixedWidthIntegerTypes
@@ -164,12 +173,6 @@
 #define OgMacroTagRestrict OgMacroSinceC11(restrict)
 #endif
 
-#if defined(__clang__)
-#define OgMacroClangCompilerAttribute(Expression) Expression
-#else
-#define OgMacroClangCompilerAttribute(Expression)
-#endif
-
 #if defined(__cplusplus)
 #define OgMacroC(...)
 #define OgMacroCStatement(Expression)
@@ -194,7 +197,7 @@
 #define OgMacroReinterpretCast(Type, Expression) ((Type)(OgPVoid)(Expression))
 #endif
 
-#if defined(__cplusplus) && __cplusplus >= 201103L
+#if __STDC_VERSION__ >= 202311L || __cplusplus >= 201103L
 #define OgNullptr nullptr
 #elif defined(__cplusplus)
 #define OgNullptr 0L
@@ -274,7 +277,7 @@ typedef char8_t OgUtf8Character, *OgUtf8String;
 typedef const char OgConstantUtf8Character, *OgConstantUtf8String;
 typedef char OgUtf8Character, *OgUtf8String;
 #endif
-#if __STDC_VERSION__ >= 201112L
+#if (defined(__STDC_UTF_16__) && defined(__STDC_UTF_32__)) || __cplusplus >= 201103L
 typedef const char16_t OgConstantUtf16Character, *OgConstantUtf16String;
 typedef char16_t OgUtf16Character, *OgUtf16String;
 typedef const char32_t OgConstantUtf32Character, *OgConstantUtf32String;

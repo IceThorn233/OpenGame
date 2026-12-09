@@ -18,40 +18,40 @@
 #define OgDefinitionMemoryUnsafeCopy OgBsMemoryUnsafeCopy_FromMuslLibC
 #endif
 
-#define ogPvMacroGenerateOgBsStMemoryCopy(f) \
+#define ogPvMacroGenerateOgBsMrMemoryUnsafeCopy(f) \
     { \
         .fn = (&f), \
         .szName = (#f), \
     }
 
-static const struct OgBsStMemoryUnsafeCopy s_cfnMemoryCopy[] = {
-    ogPvMacroGenerateOgBsStMemoryCopy(OgBsMemoryUnsafeCopy_Simple),
-    ogPvMacroGenerateOgBsStMemoryCopy(OgBsMemoryUnsafeCopy_FromMuslLibC),
-    ogPvMacroGenerateOgBsStMemoryCopy(OgBsMemoryUnsafeCopy_SystemLibC),
+/* NOLINTBEGIN(cppcoreguidelines-*) */
+
+static const struct OgBsMrMemoryUnsafeCopy s_cfnMemoryCopy[] = {
+    ogPvMacroGenerateOgBsMrMemoryUnsafeCopy(OgBsMemoryUnsafeCopy_Simple),
+    ogPvMacroGenerateOgBsMrMemoryUnsafeCopy(OgBsMemoryUnsafeCopy_FromMuslLibC),
+    ogPvMacroGenerateOgBsMrMemoryUnsafeCopy(OgBsMemoryUnsafeCopy_SystemLibC),
 #if (defined(OgMacroOptionsEnableSseAndSse2) && OgMacroOptionsEnableSseAndSse2) && \
     (defined(__SSE2__) && __SSE2__) && (defined(__SSE__) && __SSE__)
-    ogPvMacroGenerateOgBsStMemoryCopy(OgBsMemoryUnsafeCopy_SseAndSse2),
+    ogPvMacroGenerateOgBsMrMemoryUnsafeCopy(OgBsMemoryUnsafeCopy_SseAndSse2),
 #endif
 #if (defined(OgMacroOptionsEnableAvx) && OgMacroOptionsEnableAvx) && (defined(__AVX__) && __AVX__)
-    ogPvMacroGenerateOgBsStMemoryCopy(OgBsMemoryUnsafeCopy_Avx),
+    ogPvMacroGenerateOgBsMrMemoryUnsafeCopy(OgBsMemoryUnsafeCopy_Avx),
 #endif
 };
+
 void OgBsMoreMemoryUnsafeCopy(
-    const struct OgBsStMemoryUnsafeCopy **const pcrgstOutput,
+    const struct OgBsMrMemoryUnsafeCopy **const pcrgstOutput,
     OgUnsignedIntegerSize *const puLengthOutput
-)
+) OgMacroTagNoException
 {
     if(pcrgstOutput == OgNullptr || puLengthOutput == OgNullptr)
     {
         return;
     }
     *pcrgstOutput = s_cfnMemoryCopy;
-    *puLengthOutput = (sizeof(s_cfnMemoryCopy) / sizeof(struct OgBsStMemoryUnsafeCopy));
+    *puLengthOutput = (sizeof(s_cfnMemoryCopy) / sizeof(struct OgBsMrMemoryUnsafeCopy));
 }
 
-/*
- * NOLINTBEGIN(cppcoreguidelines-pro-bounds-pointer-arithmetic,cppcoreguidelines-avoid-magic-numbers)
- */
 
 /**
  *
@@ -91,6 +91,4 @@ enum OgBsMemoryManipulationException OgBsMemoryCopy(
     return OgBsMemManExcNone;
 }
 
-/*
- * NOLINTEND(cppcoreguidelines-pro-bounds-pointer-arithmetic,cppcoreguidelines-avoid-magic-numbers)
- */
+/* NOLINTEND(cppcoreguidelines-*) */

@@ -10,6 +10,7 @@
 #if !defined(OgBaseMacroHeaderTagBase)
 #include <OpenStg/Base/Base.h>
 #endif
+/* NOLINTBEGIN(cppcoreguidelines-*) */
 
 OgMacroCBlockBegin
 /**
@@ -18,8 +19,16 @@ OgMacroCBlockBegin
  */
 enum OgBsStringException
 {
-    OgBsStrExcNone = 0, /**< No exception.*/
+    /**
+     * @var OgBsStringException OgBsStrExcNone
+     * @brief No exception.
+     */
+    OgBsStrExcNone = 0,
     OgBsStrExcInsufficientBuffer = 0x00000001,
+    /**
+     * @var OgBsStringException OgBsStrExcInsufficientBuffer.
+     * @brief Parameter is null
+     */
     OgBsStrExcBufferOverflow = 0x00000001,
     /**
      * @var OgBsStringException OgBsStrExcInvalidParameter
@@ -71,8 +80,9 @@ enum OgBsStringManipulationOptions
  * @return Return a value to indicate what went wrong.
  */
 OgMacroGnuAttribute(nothrow) OgMacroMsvcDeclspec(nothrow) extern
-OgUnsignedIntegerSize OgBsNullTerminatedStringGetLength(
-    OgConstantString OgMacroTagRestrict pcsString
+enum OgBsStringException OgBsNullTerminatedStringGetLength(
+    OgConstantString OgMacroTagRestrict pcsString,
+    OgUnsignedIntegerSize *OgMacroTagRestrict const puLength
 ) OgMacroTagNoException;
 
 /**
@@ -87,7 +97,6 @@ OgUnsignedIntegerSize OgBsNullTerminatedStringGetLength(
  * @param psDestination Pointer to the null-terminated byte string to append to.
  * @param ufStringManipulationOptions Options of the manipulation.
  * @return Return a value to indicate what went wrong.
- */
 OgMacroGnuAttribute(nothrow) OgMacroMsvcDeclspec(nothrow) extern
 enum OgBsStringException OgBsNullTerminatedStringAppend(
     OgString psDestination,
@@ -95,6 +104,7 @@ enum OgBsStringException OgBsNullTerminatedStringAppend(
     OgConstantString pcsSource,
     enum OgBsStringManipulationOptions ufStringManipulationOptions
 ) OgMacroTagNoException;
+ */
 
 /* extern enum OgBsStringException OgBsStringCopy(); */
 
@@ -112,4 +122,5 @@ extern OgSignedIntegerSize OgBsUtf32StringGetCharacterCount(OgConstantUtf32Strin
 */
 
 OgMacroCBlockEnd
+/* NOLINTEND(cppcoreguidelines-*) */
 #endif

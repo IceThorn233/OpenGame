@@ -134,8 +134,9 @@ add_library(OpenStgBase SHARED)
 target_sources(
     OpenStgBase
     PRIVATE
-        Source.CAndCpp/OpenStgBase/String/StringGetLength.c
-        Source.CAndCpp/OpenStgBase/String/StringAppend.c
+        Source.CAndCpp/OpenStgBase/String/NullTerminatedString/GetLength.c
+        Source.CAndCpp/OpenStgBase/String/NullTerminatedString/GetLength.MuslLibC.c
+        Source.CAndCpp/OpenStgBase/String/NullTerminatedString/GetLength.SystemLibC.c
         Source.CAndCpp/OpenStgBase/Momery/MemoryCopy.c
         Source.CAndCpp/OpenStgBase/Momery/MemoryCopy.Simple.c
         Source.CAndCpp/OpenStgBase/Momery/MemoryCopy.MuslLibC.c
@@ -278,8 +279,9 @@ if(EnableUnitTest)
     )
     target_sources(
         UnitTest
-        PRIVATE Source.CAndCpp/OpenStgBase/UnitTest/MemoryCopy.UnitTest.cpp
-                Source.CAndCpp/OpenStgBase/UnitTest/StringGetLength.UnitTest.cpp
+        PRIVATE
+            Source.CAndCpp/OpenStgBase/UnitTest/Memory/MemoryCopy.UnitTest.cpp
+            Source.CAndCpp/OpenStgBase/UnitTest/NullTerminatedString/GetLength.UnitTest.cpp
     )
     catch_discover_tests(UnitTest)
 endif()
@@ -302,8 +304,9 @@ if(EnableBenchmark)
     )
     target_sources(
         Benchmark
-        PRIVATE Source.CAndCpp/Benchmark/Main.cpp
-                Source.CAndCpp/OpenStgBase/UnitTest/MemoryCopy.Benchmark.cpp
+        PRIVATE
+            Source.CAndCpp/Benchmark/Main.cpp
+            Source.CAndCpp/OpenStgBase/UnitTest/Memory/MemoryCopy.Benchmark.cpp
     )
 endif()
 if(EnableClient)

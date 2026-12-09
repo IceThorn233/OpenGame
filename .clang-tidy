@@ -9,6 +9,7 @@ Checks: >
   cert-*,
   -bugprone-assignment-in-if-condition,
   -clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,
+  -cppcoreguidelines-pro-bounds-avoid-unchecked-container-access, 
   clang-analyzer-core.NullDereference
 
 # ExtraArgs: 

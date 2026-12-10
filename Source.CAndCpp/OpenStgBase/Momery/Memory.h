@@ -14,7 +14,7 @@ OgMacroCBlockBegin
     (defined(__SSE2__) && __SSE2__) && (defined(__SSE__) && __SSE__)
 /* REFERENCE SIMD: https://github.com/skywind3000/FastMemcpy */
 OgMacroGnuAttribute(target("sse"), target("sse2"), nonnull(1, 2), nothrow)
-OgMacroMsvcDeclspec(nothrow) extern
+OgMacroMsvcDeclspec(nothrow) OpenGameApi
 void OgBsMemoryUnsafeCopy_SseAndSse2(
     OgPVoid OgMacroTagRestrict pvDestination,
     OgPCVoid OgMacroTagRestrict pcvSource,
@@ -22,8 +22,7 @@ void OgBsMemoryUnsafeCopy_SseAndSse2(
 ) OgMacroTagNoException;
 #endif
 #if (defined(OgMacroOptionsEnableAvx) && OgMacroOptionsEnableAvx) && (defined(__AVX__) && __AVX__)
-/* REFERENCE SIMD: https://github.com/skywind3000/FastMemcpy */
-OgMacroGnuAttribute(target("avx"), nonnull(1, 2), nothrow) OgMacroMsvcDeclspec(nothrow) extern
+OgMacroGnuAttribute(target("avx"), nonnull(1, 2), nothrow) OgMacroMsvcDeclspec(nothrow) OpenGameApi
 void OgBsMemoryUnsafeCopy_Avx(
     OgPVoid OgMacroTagRestrict const pvDestination,
     OgPCVoid OgMacroTagRestrict const pcvSource,
@@ -32,7 +31,7 @@ void OgBsMemoryUnsafeCopy_Avx(
 #endif
 
 /* REFERENCE: https://en.cppreference.com/c/string/byte/memcpy */
-OgMacroGnuAttribute(nonnull(1, 2), nothrow) OgMacroMsvcDeclspec(nothrow) extern
+OgMacroGnuAttribute(nonnull(1, 2), nothrow) OgMacroMsvcDeclspec(nothrow) OpenGameApi
 void OgBsMemoryUnsafeCopy_FromMuslLibC(
     OgPVoid OgMacroTagRestrict pvDestination,
     OgPCVoid OgMacroTagRestrict pcvSource,
@@ -40,14 +39,14 @@ void OgBsMemoryUnsafeCopy_FromMuslLibC(
 ) OgMacroTagNoException;
 
 /* REFERENCE MUSLC MEMCPY: https://git.musl-libc.org/cgit/musl/tree/src/string/memcpy.c */
-OgMacroGnuAttribute(nonnull(1, 2), nothrow) OgMacroMsvcDeclspec(nothrow) extern
+OgMacroGnuAttribute(nonnull(1, 2), nothrow) OgMacroMsvcDeclspec(nothrow) OpenGameApi
 void OgBsMemoryUnsafeCopy_SystemLibC(
     OgPVoid OgMacroTagRestrict pvDestination,
     OgPCVoid OgMacroTagRestrict pcvSource,
     OgUnsignedIntegerSize uCount
 ) OgMacroTagNoException;
 
-OgMacroGnuAttribute(nonnull(1, 2), nothrow) OgMacroMsvcDeclspec(nothrow) extern
+OgMacroGnuAttribute(nonnull(1, 2), nothrow) OgMacroMsvcDeclspec(nothrow) OpenGameApi
 void OgBsMemoryUnsafeCopy_Simple(
     OgPVoid OgMacroTagRestrict pvDestination,
     OgPCVoid OgMacroTagRestrict pcvSource,

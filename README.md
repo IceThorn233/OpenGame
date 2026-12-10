@@ -80,8 +80,8 @@ pacman -S mingw-w64-clang-x86_64-sdl3{,-{image,ttf,mixer}}
 > 出去玩，出去玩。  
 > 何意味
 
-## 参考 / REFERENCE
+## CREDITS
 
-> [MuslLibC](https://git.musl-libc.org/cgit/musl)
-> [X86_64 SIMD Memcpy](https://github.com/skywind3000/FastMemcpy)
-> [X86_64 SIMD Strlen](https://github.com/shines77/strlen_fast)
+> [MuslLibC](https://git.musl-libc.org/cgit/musl)  
+> [X86_64 SIMD Memcpy](https://github.com/skywind3000/FastMemcpy)  
+> [X86_64 SIMD Strlen](https://github.com/shines77/strlen_fast)  

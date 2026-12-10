@@ -1,8 +1,8 @@
 /**
  * 吐槽：我在考虑什么兼容性？是想让WindowsNT4(With Visual C++6)跑吗？
- * @brief 我在干些什么啊???
- * @author IceThorn
- * @since Beijing 2026-11-12 19:24:30
+ * \brief 我在干些什么啊???
+ * \author IceThorn
+ * \since Beijing 2026-11-12 19:24:30
  */
 /* NOLINTBEGIN(cppcoreguidelines-*) */
 
@@ -14,7 +14,6 @@
 #include <stdlib.h>
 #include <stddef.h>
 #include <time.h>
-#include <limits.h>
 /* StdC99 */
 #include <string.h>
 #include <errno.h>
@@ -163,6 +162,20 @@
 #define OgMacroTagRestrict OgMacroSinceC99(restrict)
 #define OgMacroTagThreadLocal OgMacroOnlyC11Ex(_Thread_local, thread_local)
 #define OgMacroTagNoReturn OgMacroOnlyC11Ex(_Noreturn, [[noreturn]])
+#endif
+
+#if defined(_WIN32)
+#if defined(OgMacroOptionsCompileSource) || OgMacroOptionsCompileSource
+#define OpenGameApi __declspec(dllexport)
+#else
+#define OpenGameApi __declspec(dllimport)
+#endif
+#else
+#if defined(OgMacroOptionsCompileSource) || OgMacroOptionsCompileSource
+#define OpenGameApi
+#else
+#define OpenGameApi extern
+#endif
 #endif
 
 #define OgMacroTagNoException OgMacroCpp(noexcept)

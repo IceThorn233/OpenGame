@@ -118,6 +118,7 @@ AttributeMacros:
   - OgMacroSinceC23
   - OgMacroCpp11
   - OgMacroC23Attribute
+  - OpenGameApi
   - OgMcrPvRelease
   - OgMcrPvDebug
 

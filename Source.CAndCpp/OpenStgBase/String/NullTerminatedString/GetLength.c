@@ -2,9 +2,9 @@
  * From musl libc.
  * musl/src/strlen.c
  *
- * @copyright Rich Felker
- * @copyright IceThorn
- * @date Beijing 2026-11-06 18:30:22
+ * \copyright Rich Felker
+ * \copyright IceThorn
+ * \date Beijing 2026-11-06 18:30:22
  *
  * NOTE: 位数特定的
  */
@@ -50,6 +50,7 @@ void OgBsMoreMemoryNullTerminatedStringGetLength(
     return;
 }
 
+ 
 enum OgBsStringException OgBsNullTerminatedStringGetLength(
     const OgConstantString OgMacroTagRestrict pcsString,
     OgUnsignedIntegerSize *OgMacroTagRestrict const puLength

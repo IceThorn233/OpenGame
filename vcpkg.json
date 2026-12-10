@@ -1,60 +1,69 @@
 {
-  "dependencies": [
-    "cjson",
-    "icu",
-    "libbson",
-    "libpopt",
-    {
-      "name": "libxml2",
-      "features": [
-        "iconv",
-        "icu"
-      ]
-    },
-    "lua",
-    "pthreads",
-    {
-      "name": "sdl3",
-      "features": [
-        "alsa",
-        "libusb",
-        "vulkan"
-      ]
-    },
-    {
-      "name": "sdl3-image",
-      "features": [
-        "avif",
-        "jpeg",
-        "jxl",
-        "png",
-        "tiff",
-        "webp"
-      ]
-    },
-    {
-      "name": "sdl3-mixer",
-      "features": [
-        "libflac",
-        "libvorbis",
-        "libxmp",
-        "mpg123",
-        "opusfile",
-        "wavpack"
-      ]
-    },
-    {
-      "name": "sdl3-ttf",
-      "features": [
-        "harfbuzz",
-        "svg"
-      ]
-    },
-    {
-      "name": "pcre2",
-      "features": [
-        "jit"
-      ]
-    }
-  ]
+    "dependencies": [
+        "cjson",
+        "icu",
+        "libbson",
+        "libpopt",
+        "lua",
+        {
+            "name": "pthreads",
+            "platform": "windows"
+        },
+        {
+            "name": "libxml2",
+            "features": [
+                "iconv",
+                "icu"
+            ]
+        },
+        {
+            "name": "catch2",
+            "features": [
+                "thread-safe-assertions"
+            ]
+        },
+        {
+            "name": "sdl3",
+            "features": [
+                "alsa",
+                "libusb",
+                "vulkan"
+            ]
+        },
+        {
+            "name": "sdl3-image",
+            "features": [
+                "avif",
+                "jpeg",
+                "jxl",
+                "png",
+                "tiff",
+                "webp"
+            ]
+        },
+        {
+            "name": "sdl3-mixer",
+            "features": [
+                "libflac",
+                "libvorbis",
+                "libxmp",
+                "mpg123",
+                "opusfile",
+                "wavpack"
+            ]
+        },
+        {
+            "name": "sdl3-ttf",
+            "features": [
+                "harfbuzz",
+                "svg"
+            ]
+        },
+        {
+            "name": "pcre2",
+            "features": [
+                "jit"
+            ]
+        }
+    ]
 }

@@ -20,6 +20,7 @@
             "name": "basic-gnu",
             "hidden": true,
             "generator": "Ninja Multi-Config",
+            "binaryDir": "${sourceDir}/build",
             "cacheVariables": {
                 "CMAKE_C_COMPILER": "gcc",
                 "CMAKE_CXX_COMPILER": "g++",
@@ -32,12 +33,36 @@
             "name": "basic-msvc",
             "hidden": true,
             "generator": "Visual Studio 18 2026",
+            "binaryDir": "${sourceDir}/build",
             "cacheVariables": {
                 "CMAKE_C_COMPILER": "cl.exe",
                 "CMAKE_CXX_COMPILER": "cl.exe",
                 "CMAKE_CONFIGURATION_TYPES": "Debug;Release",
                 "CMAKE_EXPORT_COMPILE_COMMANDS": true,
                 "CMAKE_MAKE_PROGRAM": "ninja"
+            }
+        },
+        {
+            "name": "basic-mingw-x86_64",
+            "hidden": true,
+            "generator": "Ninja Multi-Config",
+            "binaryDir": "${sourceDir}/build",
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "x86_64-w64-mingw32-gcc",
+                "CMAKE_CXX_COMPILER": "x86_64-w64-mingw32-g++",
+                "CMAKE_RC_COMPILER": "x86_64-w64-mingw32-windres",
+                "CMAKE_GET_RUNTIME_DEPENDENCIES_PLATFORM": "windows+pe",
+                "CMAKE_SHARED_LIBRARY_SUFFIX": ".dll",
+                "CMAKE_SHARED_LIBRARY_PREFIX": "lib",
+                "CMAKE_STATIC_LIBRARY_PREFIX": "lib",
+                "CMAKE_STATIC_LIBRARY_SUFFIX": ".lib",
+                "CMAKE_GNUtoMS": false,
+                "CMAKE_SYSTEM_NAME": "Windows",
+                "CMAKE_SYSTEM_PROCESSOR": "x86_64",
+                "VCPKG_DEFAULT_TRIPLET": "x64-mingw-dynamic",
+                "CMAKE_EXPORT_COMPILE_COMMANDS": true,
+                "CMAKE_MAKE_PROGRAM": "ninja",
+                "CMAKE_CONFIGURATION_TYPES": "Debug;Release"
             }
         },
         {
@@ -63,7 +88,7 @@
                 "EnableLibdwarf": true,
                 "EnableUnicode": true,
                 "EnableUnitTest": true,
-                "EnableNonstandardFixedWidthIntegerTypes": true,
+                "EnableNonstandardFixedWidthIntegerTypes": false,
                 "EnablePrecompilationHeaders": true,
                 "LoaderArchitecture": "MicrokernelLike",
                 "ThreadLibrary": "Pthread",
@@ -84,7 +109,7 @@
                 "EnableLibdwarf": true,
                 "EnableUnicode": true,
                 "EnableUnitTest": true,
-                "EnableNonstandardFixedWidthIntegerTypes": true,
+                "EnableNonstandardFixedWidthIntegerTypes": false,
                 "EnablePrecompilationHeaders": true,
                 "LoaderArchitecture": "MicrokernelLike",
                 "ThreadLibrary": "Pthread",
@@ -97,25 +122,36 @@
         },
         {
             "name": "Unixlike-all-llvm-dbg",
-            "inherits": [],
+            "inherits": [
+                "Unixlike-all-llvm"
+            ],
             "generator": "Ninja",
             "binaryDir": "${sourceDir}/build",
             "displayName": "Unixlike system-Enable All-LLVM toolchain",
             "cacheVariables": {
-                "EnableLibdwarf": true,
-                "EnableUnicode": true,
-                "EnableUnitTest": true,
-                "EnableNonstandardFixedWidthIntegerTypes": true,
-                "EnablePrecompilationHeaders": true,
+                "CMAKE_EXPORT_COMPILE_COMMANDS": true,
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_LINKER_TYPE": "LLD"
+            }
+        },
+        {
+            "name": "Mingw-all-gnu-X86_64",
+            "inherits": [
+                "basic-mingw-x86_64"
+            ],
+            "binaryDir": "${sourceDir}/build",
+            "cacheVariables": {
+                "EnableLibdwarf": false,
+                "EnableUnicode": false,
+                "EnableUnitTest": false,
+                "EnableNonstandardFixedWidthIntegerTypes": false,
+                "EnablePrecompilationHeaders": false,
                 "LoaderArchitecture": "MicrokernelLike",
                 "ThreadLibrary": "Pthread",
                 "EnableSseAndSse2": true,
                 "EnableSse42": true,
                 "EnableAvx": true,
-                "EnableBenchmark": true,
-                "CMAKE_EXPORT_COMPILE_COMMANDS": true,
-                "CMAKE_BUILD_TYPE": "Debug",
-                "CMAKE_LINKER_TYPE": "LLD"
+                "EnableBenchmark": false
             }
         }
     ],

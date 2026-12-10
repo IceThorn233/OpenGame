@@ -1,3 +1,4 @@
+#include <OpenStg/Base/Base.h>
 #if defined(unix) || defined(__unix__) || defined(__unix)
 #if !defined(OgBaseMacroHeaderTagBase)
 #include <OpenStg/Base/Base.h>
@@ -14,8 +15,9 @@
 
 /* NOLINTBEGIN(cppcoreguidelines-*) */
 
+ 
 enum OgBsBenchmarkException OgBsBenchmarkTimerCreate(
-    struct OgBsStBenckmarkTimer *const OgMacroTagRestrict pstTimer,
+    struct OgBsBenckmarkTimer *const OgMacroTagRestrict pstTimer,
     const enum OgBsBenchmarkCreateOptions efTimerOptions,
     const OgPVoid pvAddtionalData
 ) OgMacroTagNoException
@@ -24,14 +26,14 @@ enum OgBsBenchmarkException OgBsBenchmarkTimerCreate(
     {
         return OgBsBmExcInvalidParameter;
     }
-    memset(OgMacroReinterpretCast(OgPVoid, pstTimer), 0, sizeof(struct OgBsStBenckmarkTimer));
+    memset(OgMacroReinterpretCast(OgPVoid, pstTimer), 0, sizeof(struct OgBsBenckmarkTimer));
     switch(OgPvMacroBmCOptGetImplementationMethod(efTimerOptions))
     {
     case OgBsBmCOptImplementedWithClock:
         {
             return ogPvBsBenchmarkTimerCreate_ImplementedWithClock(
-                OgMacroReinterpretCast(struct ogPvBsPosixBenckmarkTimer *, pstTimer),
-                efTimerOptions, pvAddtionalData
+                OgMacroReinterpretCast(struct ogPvBsBenckmarkTimer *, pstTimer), efTimerOptions,
+                pvAddtionalData
             );
         }
         break;
@@ -49,8 +51,8 @@ enum OgBsBenchmarkException OgBsBenchmarkTimerCreate(
     case OgBsBmCOptTimedTargetMonotonic:
         {
             return ogPvBsBenchmarkTimerCreate_ImplementedWithClock(
-                OgMacroReinterpretCast(struct ogPvBsPosixBenckmarkTimer *, pstTimer),
-                efTimerOptions, pvAddtionalData
+                OgMacroReinterpretCast(struct ogPvBsBenckmarkTimer *, pstTimer), efTimerOptions,
+                pvAddtionalData
             );
         }
         break;
@@ -60,12 +62,14 @@ enum OgBsBenchmarkException OgBsBenchmarkTimerCreate(
     }
     return OgBsBmExcNone;
 } /* End of `OgBsBenchmarkTimerCreate` */
+
+ 
 enum OgBsBenchmarkException OgBsBenchmarkTimerDestroy(
-    struct OgBsStBenckmarkTimer *const OgMacroTagRestrict pstTimer
+    struct OgBsBenckmarkTimer *const OgMacroTagRestrict pstTimer
 ) OgMacroTagNoException
 {
-    struct ogPvBsPosixBenckmarkTimer *pstInternalTimer =
-        OgMacroReinterpretCast(struct ogPvBsPosixBenckmarkTimer *, pstTimer);
+    struct ogPvBsBenckmarkTimer *pstInternalTimer =
+        OgMacroReinterpretCast(struct ogPvBsBenckmarkTimer *, pstTimer);
     if(pstTimer == OgNullptr)
     {
         return OgBsBmExcInvalidParameter;
@@ -86,15 +90,18 @@ enum OgBsBenchmarkException OgBsBenchmarkTimerDestroy(
         }
         break;
     }
+
     return OgBsBmExcNotSupport;
 } /* End of `OgBsBenchmarkTimerDestroy` */
+
+ 
 enum OgBsBenchmarkException OgBsBenchmarkTimerStart(
-    struct OgBsStBenckmarkTimer *const OgMacroTagRestrict pstTimer,
+    struct OgBsBenckmarkTimer *const OgMacroTagRestrict pstTimer,
     enum OgBsBenchmarkOperationOptions ufOperationOptions
 ) OgMacroTagNoException
 {
-    struct ogPvBsPosixBenckmarkTimer *pstInternalTimer =
-        OgMacroReinterpretCast(struct ogPvBsPosixBenckmarkTimer *, pstTimer);
+    struct ogPvBsBenckmarkTimer *pstInternalTimer =
+        OgMacroReinterpretCast(struct ogPvBsBenckmarkTimer *, pstTimer);
     if(pstTimer == OgNullptr)
     {
         return OgBsBmExcInvalidParameter;
@@ -120,13 +127,14 @@ enum OgBsBenchmarkException OgBsBenchmarkTimerStart(
     return OgBsBmExcNotSupport;
 } /* End of `OgBsBenchmarkTimerStart` */
 
+ 
 enum OgBsBenchmarkException OgBsBenchmarkTimerStop(
-    struct OgBsStBenckmarkTimer *const OgMacroTagRestrict pstTimer,
+    struct OgBsBenckmarkTimer *const OgMacroTagRestrict pstTimer,
     enum OgBsBenchmarkOperationOptions ufOperationOptions
 ) OgMacroTagNoException
 {
-    struct ogPvBsPosixBenckmarkTimer *pstInternalTimer =
-        OgMacroReinterpretCast(struct ogPvBsPosixBenckmarkTimer *, pstTimer);
+    struct ogPvBsBenckmarkTimer *pstInternalTimer =
+        OgMacroReinterpretCast(struct ogPvBsBenckmarkTimer *, pstTimer);
     if(pstTimer == OgNullptr)
     {
         return OgBsBmExcInvalidParameter;
@@ -151,13 +159,15 @@ enum OgBsBenchmarkException OgBsBenchmarkTimerStop(
     }
     return OgBsBmExcNotSupport;
 } /* End of `OgBsBenchmarkTimerStop` */
+
+ 
 enum OgBsBenchmarkException OgBsBenchmarkTimerSuspend(
-    struct OgBsStBenckmarkTimer *const OgMacroTagRestrict pstTimer,
+    struct OgBsBenckmarkTimer *const OgMacroTagRestrict pstTimer,
     enum OgBsBenchmarkOperationOptions ufOperationOptions
 ) OgMacroTagNoException
 {
-    struct ogPvBsPosixBenckmarkTimer *pstInternalTimer =
-        OgMacroReinterpretCast(struct ogPvBsPosixBenckmarkTimer *, pstTimer);
+    struct ogPvBsBenckmarkTimer *pstInternalTimer =
+        OgMacroReinterpretCast(struct ogPvBsBenckmarkTimer *, pstTimer);
     if(pstTimer == OgNullptr)
     {
         return OgBsBmExcInvalidParameter;
@@ -183,13 +193,14 @@ enum OgBsBenchmarkException OgBsBenchmarkTimerSuspend(
     return OgBsBmExcNotSupport;
 }
 
+ 
 enum OgBsBenchmarkException OgBsBenchmarkTimerResume(
-    struct OgBsStBenckmarkTimer *const OgMacroTagRestrict pstTimer,
+    struct OgBsBenckmarkTimer *const OgMacroTagRestrict pstTimer,
     enum OgBsBenchmarkOperationOptions ufOperationOptions
 ) OgMacroTagNoException
 {
-    struct ogPvBsPosixBenckmarkTimer *pstInternalTimer =
-        OgMacroReinterpretCast(struct ogPvBsPosixBenckmarkTimer *, pstTimer);
+    struct ogPvBsBenckmarkTimer *pstInternalTimer =
+        OgMacroReinterpretCast(struct ogPvBsBenckmarkTimer *, pstTimer);
     if(pstTimer == OgNullptr)
     {
         return OgBsBmExcInvalidParameter;
@@ -214,14 +225,16 @@ enum OgBsBenchmarkException OgBsBenchmarkTimerResume(
     }
     return OgBsBmExcNotSupport;
 }
+
+ 
 enum OgBsBenchmarkException OgBsBenchmarkTimerGetTotalTime(
-    struct OgBsStBenckmarkTimer *const OgMacroTagRestrict pstTimer,
+    struct OgBsBenckmarkTimer *const OgMacroTagRestrict pstTimer,
     struct OgBsBenchmarkTimespec *const OgMacroTagRestrict pstTimespec,
     enum OgBsBenchmarkOperationOptions ufOperationOptions
 ) OgMacroTagNoException
 {
-    struct ogPvBsPosixBenckmarkTimer *pstInternalTimer =
-        OgMacroReinterpretCast(struct ogPvBsPosixBenckmarkTimer *, pstTimer);
+    struct ogPvBsBenckmarkTimer *pstInternalTimer =
+        OgMacroReinterpretCast(struct ogPvBsBenckmarkTimer *, pstTimer);
     memset(OgMacroReinterpretCast(OgPVoid, pstTimespec), 0, sizeof(struct OgBsBenchmarkTimespec));
     if(pstTimer == OgNullptr && pstTimespec == OgNullptr)
     {
@@ -249,13 +262,14 @@ enum OgBsBenchmarkException OgBsBenchmarkTimerGetTotalTime(
     return OgBsBmExcNotSupport;
 }
 
+ 
 enum OgBsBenchmarkException OgBsBenchmarkTimerReset(
-    struct OgBsStBenckmarkTimer *const OgMacroTagRestrict pstTimer,
+    struct OgBsBenckmarkTimer *const OgMacroTagRestrict pstTimer,
     enum OgBsBenchmarkOperationOptions ufOperationOptions
 ) OgMacroTagNoException
 {
-    struct ogPvBsPosixBenckmarkTimer *pstInternalTimer =
-        OgMacroReinterpretCast(struct ogPvBsPosixBenckmarkTimer *, pstTimer);
+    struct ogPvBsBenckmarkTimer *pstInternalTimer =
+        OgMacroReinterpretCast(struct ogPvBsBenckmarkTimer *, pstTimer);
     switch(OgPvMacroBmCOptGetImplementationMethod((*pstInternalTimer).efOptions))
     {
     case OgBsBmCOptImplementedWithClock:
@@ -277,4 +291,6 @@ enum OgBsBenchmarkException OgBsBenchmarkTimerReset(
     return OgBsBmExcNotSupport;
 }
 /* NOLINTEND(cppcoreguidelines-*) */
+#else
+
 #endif

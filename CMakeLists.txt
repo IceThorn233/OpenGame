@@ -24,16 +24,18 @@ option(EnableAnalyzer "启用静态检测" FALSE)
 option(EnableCpp2xModules "启用标准C++模块" FALSE)
 option(EnableBenchmark "启用测速" FALSE)
 
+set(CMAKE_IMPORT_LIBRARY_PREFIX "lib")
 find_package(PkgConfig QUIET)
 if(EnableLibdwarf)
     if(CMAKE_VERSION VERSION_GREATER_EQUAL 4.1)
         cmake_pkg_config(IMPORT libdwarf REQUIRED NAME "Libdwarf")
     elseif(PkgConfig_FOUND)
-        pkg_check_modules(Libdwarf QUIET IMPORTED_TARGET "libdwarf")
+        pkg_check_modules(Libdwarf QUIET REQUIRED IMPORTED_TARGET "libdwarf")
     else()
         message(FATAL_ERROR "Libdwarf not found.")
     endif()
 endif()
+
 if(EnableUnicode)
     if(WIN32)
         find_package(ICU REQUIRED COMPONENTS dt in io uc)
@@ -41,6 +43,7 @@ if(EnableUnicode)
         find_package(ICU REQUIRED COMPONENTS data i18n io uc)
     endif()
 endif()
+
 if(LoaderArchitecture AND NOT (LoaderArchitecture STREQUAL "Auto"))
     if(NOT (LoaderArchitecture MATCHES [=[^(MicrokernelLike|OneProcess)$]=]))
         message(
@@ -85,7 +88,12 @@ else()
     if(CMAKE_VERSION VERSION_GREATER_EQUAL 4.1)
         cmake_pkg_config(IMPORT mcfgthread QUIET NAME "McfGThread")
     elseif(PkgConfig_FOUND)
-        pkg_check_modules(McfGThread QUIET IMPORTED_TARGET "mcfgthread")
+        pkg_check_modules(
+            McfGThread
+            QUIET
+            REQUIRED
+            IMPORTED_TARGET "mcfgthread"
+        )
     endif()
     if(McfGThread_FOUND)
         set(ThreadLibrary McfGThread)
@@ -111,8 +119,33 @@ if(CMAKE_SYSTEM_PROCESSOR MATCHES [=[^(i[3456]86|x86_64|X86|AMD64)$]=])
     else()
         set(EnableAvx FALSE)
     endif()
+else()
+    set(EnableSseAndSse2 FALSE)
+    set(EnableSse42 FALSE)
+    set(EnableAvx FALSE)
 endif()
+
+set(IsBigEndian FALSE)
 test_big_endian(IsBigEndian)
+
+set(MSVCCompilerFrontendC
+    "$<OR:$<C_COMPILER_ID:MSVC>,$<AND:$<C_COMPILER_ID:Clang>,$<STREQUAL:${CMAKE_C_COMPILER_FRONTEND_VARIANT},MSVC>>>"
+)
+set(MSVCCompilerFrontendCpp
+    "$<OR:$<CXX_COMPILER_ID:MSVC>,$<AND:$<CXX_COMPILER_ID:Clang>,$<STREQUAL:${CMAKE_CXX_COMPILER_FRONTEND_VARIANT},MSVC>>>"
+)
+set(MSVCCompilerFrontend
+    "$<OR:$<AND:${MSVCCompilerFrontendC},$<COMPILE_LANGUAGE:C>>,$<AND:${MSVCCompilerFrontendCpp},$<COMPILE_LANGUAGE:CXX>>>"
+)
+set(GnuAndClangGe
+    [=[$<OR:$<AND:$<C_COMPILER_ID:GNU,Clnag>,$<COMPILE_LANGUAGE:C>>,$<AND:$<CXX_COMPILER_ID:GNU,Clang>,$<COMPILE_LANGUAGE:CXX>>>]=]
+)
+set(ClangGe
+    [=[$<OR:$<AND:$<C_COMPILER_ID:Clnag>,$<COMPILE_LANGUAGE:C>>,$<AND:$<CXX_COMPILER_ID:Clang>,$<COMPILE_LANGUAGE:CXX>>>]=]
+)
+set(GnuGe
+    [=[$<OR:$<AND:$<C_COMPILER_ID:GNU>,$<COMPILE_LANGUAGE:C>>,$<AND:$<CXX_COMPILER_ID:GNU>,$<COMPILE_LANGUAGE:CXX>>>]=]
+)
 include(Source.BuildScripts/CMake/SetGlobalProperties.cmake)
 
 message(STATUS "Configuration option:")
@@ -135,6 +168,7 @@ target_sources(
     OpenStgBase
     PRIVATE
         Source.CAndCpp/OpenStgBase/String/NullTerminatedString/GetLength.c
+        Source.CAndCpp/OpenStgBase/String/NullTerminatedString/GetLength.Simple.c
         Source.CAndCpp/OpenStgBase/String/NullTerminatedString/GetLength.MuslLibC.c
         Source.CAndCpp/OpenStgBase/String/NullTerminatedString/GetLength.SystemLibC.c
         Source.CAndCpp/OpenStgBase/Momery/MemoryCopy.c
@@ -142,7 +176,7 @@ target_sources(
         Source.CAndCpp/OpenStgBase/Momery/MemoryCopy.MuslLibC.c
         Source.CAndCpp/OpenStgBase/Momery/MemoryCopy.SystemLibC.c
         # Source.CAndCpp/OpenStgBase/Benchmark/Timer.c
-        Source.CAndCpp/OpenStgBase/Benchmark/Timer.Posix.c
+        Source.CAndCpp/OpenStgBase/Benchmark/Timer.c
         Source.CAndCpp/OpenStgBase/Benchmark/Timer.Posix.Clock.c
         # Source.CAndCpp/OpenStgBase/Benchmark/Timer.Posix.Times.c
         $<$<BOOL:${EnableSseAndSse2}>:Source.CAndCpp/OpenStgBase/Momery/MemoryCopy.SIMD.X86_64.SseAndSse2.c>
@@ -180,10 +214,12 @@ target_compile_definitions(
         "OgMacroOptionsEnableAvx=$<BOOL:${EnableAvx}>"
         "OgMacroOptionsIsBigEndian=$<BOOL:${IsBigEndian}>"
         "OgMacroOptionsIsLittleEndian=$<NOT:$<BOOL:${IsBigEndian}>>"
+        "OgMacroOptionsCompileSource=$<BOOL:TRUE>"
     PUBLIC
         "$<$<CONFIG:Debug>:_DEBUG=0;DEBUG=1>"
-        "$<$<AND:$<C_COMPILER_ID:MSVC,CLANG>,$<PLATFORM_ID:Windows>>:_CRT_SECURE_DEPRECATE_MEMORY>"
-        "$<$<AND:$<C_COMPILER_ID:MSVC,CLANG>,$<PLATFORM_ID:Windows>>:_CRT_SECURE_NO_WARNINGS>"
+        "$<$<AND:$<PLATFORM_ID:Windows>>:_CRT_SECURE_DEPRECATE_MEMORY>"
+        "$<$<AND:$<PLATFORM_ID:Windows>>:_CRT_SECURE_NO_WARNINGS>"
+        "$<$<AND:$<PLATFORM_ID:Windows>>:_CRT_NONSTDC_NO_WARNINGS>"
         "OgMacroOptionsEnableLibdwarfComponent=$<BOOL:${EnableLibdwarf}>"
         "OgMacroOptionsEnableUnicode=$<BOOL:${EnableUnicode}>"
         "OgMacroOptionsLoaderArchitecture=\"${LoaderArchitecture}\""
@@ -198,30 +234,64 @@ target_compile_definitions(
 target_compile_options(
     OpenStgBase
     PRIVATE
-        "$<$<AND:$<C_COMPILER_ID:MSVC>,$<BOOL:${EnableSseAndSse2}>>:/ARCH:SSE;/ARCH:SSE2>"
-        "$<$<AND:$<C_COMPILER_ID:MSVC>,$<BOOL:${EnableSse42}>>:/ARCH:SSE4.2>"
-        "$<$<AND:$<C_COMPILER_ID:MSVC>,$<BOOL:${EnableAvx}>>:/ARCH:AVX>"
-        "$<$<AND:$<C_COMPILER_ID:MSVC>,$<COMPILE_LANGUAGE:CXX>>:/Zc:__cplusplus>"
-        "$<$<AND:$<C_COMPILER_ID:MSVC>,$<COMPILE_LANGUAGE:C>>:/Zc:__STDC__>"
-        "$<$<AND:$<C_COMPILER_ID:MSVC>>:/SOURCE-CHARSET:utf-8;/EXECUTION-CHARSET:utf-8>"
-        "$<$<AND:$<C_COMPILER_ID:MSVC>>:/W4>"
-        "$<$<AND:$<C_COMPILER_ID:Clang,GNU>,$<BOOL:${EnableSseAndSse2}>>:-msse;-msse2>"
-        "$<$<AND:$<C_COMPILER_ID:Clang,GNU>,$<BOOL:${EnableSse42}>>:-msse4.2>"
-        "$<$<AND:$<C_COMPILER_ID:Clang,GNU>,$<BOOL:${EnableAvx}>>:-mavx>"
-        "$<$<AND:$<C_COMPILER_ID:Clang,GNU>>:-fstrict-aliasing>"
-        "$<$<AND:$<C_COMPILER_ID:Clang,GNU>>:-Wall;-Wextra;-Wfloat-equal;-Wformat>"
-        "$<$<AND:$<C_COMPILER_ID:GNU>>:-Wall;-Wextra;-Wpedantic;-Wcast-align;-Wno-unused-parameter;-Wstrict-overflow>"
-        "$<$<AND:$<C_COMPILER_ID:GNU>>:-Wstring-compare;-Wconversion;-Waddress>"
-        "$<$<AND:$<C_COMPILER_ID:GNU>>:-fexec-charset=UTF-8;-finput-charset=UTF-8;-fms-extensions>"
-        "$<$<AND:$<CXX_COMPILER_ID:GNU>,$<COMPILE_LANGUAGE:CXX>>:-Wregister>"
-        "$<$<AND:$<C_COMPILER_ID:Clang>>:-Wpedantic;-Wconversion;-Wcast-align;-Wno-unused-parameter;-Wlifetime-safety-all>"
-        "$<$<AND:$<C_COMPILER_ID:Clang>>:-Wno-unused-function;-Wtautological-pointer-compare>"
-        "$<$<AND:$<C_COMPILER_ID:Clang>>:-fms-extensions>"
-        "$<$<AND:$<CXX_COMPILER_ID:Clang>,$<COMPILE_LANGUAGE:CXX>>:-Wregister>"
-        "$<$<AND:$<C_COMPILER_ID:GNU>,$<BOOL:${EnableAnalyzer}>>:-fanalyzer;-Wanalyzer-allocation-size;-Wanalyzer-null-dereference>"
-        "$<$<AND:$<C_COMPILER_ID:GNU>,$<BOOL:${EnableAnalyzer}>>:-Wanalyzer-use-after-free>"
-        "$<$<AND:$<CXX_COMPILER_ID:Clang>,$<COMPILE_LANGUAGE:CXX>>:-fmodules-driver;-fbuiltin-module-map;-fmodules;-fcxx-modules;-Wno-reserved-identifier;-Wno-reserved-module-identifier;-fparse-all-comments>"
-        "$<$<AND:$<CXX_COMPILER_ID:GNU>,$<COMPILE_LANGUAGE:CXX>>:-fmodules;-fmodule-header;--compile-std-module>"
+        "$<$<AND:${MSVCCompilerFrontend},$<BOOL:${EnableSseAndSse2}>>:/ARCH:SSE;/ARCH:SSE2>"
+        "$<$<AND:${MSVCCompilerFrontend},$<BOOL:${EnableSse42}>>:/ARCH:SSE4.2>"
+        "$<$<AND:${MSVCCompilerFrontend},$<BOOL:${EnableAvx}>>:/ARCH:AVX>"
+        "$<$<AND:${MSVCCompilerFrontendCpp},$<COMPILE_LANGUAGE:CXX>>:/Zc:__cplusplus>"
+        "$<$<AND:${MSVCCompilerFrontendC},$<COMPILE_LANGUAGE:C>>:/Zc:__STDC__>"
+        "$<$<AND:${MSVCCompilerFrontend}>:/SOURCE-CHARSET:utf-8;/EXECUTION-CHARSET:utf-8>"
+        "$<$<AND:${MSVCCompilerFrontend}>:/W4>"
+        "$<$<AND:${GnuAndClangGe},$<BOOL:${EnableSseAndSse2}>>:-msse;-msse2>"
+        "$<$<AND:${GnuAndClangGe},$<BOOL:${EnableSse42}>>:-msse4.2>"
+        "$<$<AND:${GnuAndClangGe},$<BOOL:${EnableAvx}>>:-mavx>"
+        "$<$<AND:${GnuAndClangGe}>:-fstrict-aliasing;-Wall;-Wextra;-Wfloat-equal;-Wformat>"
+        #[[ GNU COMPILER COLLECTION ]]
+        "$<${GnuGe}:
+            -fexec-charset=UTF-8;
+            -finput-charset=UTF-8;
+            -fms-extensions;
+            -Wpedantic;
+            -Wcast-align;
+            -Wno-unused-parameter;
+            -Wstring-compare;
+            -Wconversion;
+            -Waddress;
+            -Wstrict-overflow>"
+        #[=[ CPP COMPILING OPTIONS ]=]
+        "$<$<AND:$<CXX_COMPILER_ID:GNU>,$<COMPILE_LANGUAGE:CXX>>:
+            -Wregister;
+            -fmodules;
+            -fmodule-header;
+            --compile-std-module>"
+        #[=[ ANALYZER ]=]
+        "$<$<AND:${GnuGe},$<BOOL:${EnableAnalyzer}>>:
+            -fanalyzer;
+            -Wanalyzer-allocation-size;
+            -Wanalyzer-use-after-free;
+            -Wanalyzer-null-dereference>"
+        #[[ LLVM COMPILER ]]
+        "$<${ClangGe}:
+            -fms-extensions;
+            -Wregister;
+            -Wpedantic;
+            -Wconversion;
+            -Wcast-align;
+            -Wno-unused-parameter;
+            -Wno-unused-function;
+            -Wtautological-pointer-compare;
+            -Wlifetime-safety-all>"
+        #[=[ CPP COMPILING OPTIONS ]=]
+        "$<$<AND:$<CXX_COMPILER_ID:Clang>,$<COMPILE_LANGUAGE:CXX>>:
+            -Wno-reserved-identifier;
+            -Wno-reserved-module-identifier;
+            -fmodules;
+            -fcxx-modules;
+            -fmodules-driver;
+            -fbuiltin-module-map;
+            -fparse-all-comments>"
+        #[=[ ANALYZER ]=]
+        "$<$<AND:${ClangGe},$<BOOL:${EnableAnalyzer}>>:
+            -fanalyzer>"
 )
 set_target_properties(
     OpenStgBase
@@ -247,10 +317,14 @@ target_link_libraries(
         $<TARGET_NAME_IF_EXISTS:ICU::in>
         $<TARGET_NAME_IF_EXISTS:ICU::io>
         $<TARGET_NAME_IF_EXISTS:ICU::uc>
-        $<$<PLATFORM_ID:Windows,MSYS,WindowsPhone,WindowsStore>:winnm>
+        # $<$<PLATFORM_ID:Windows,MSYS,WindowsPhone,WindowsStore>:winmm>
 )
 target_link_options(
-    OpenStgBase PRIVATE "$<$<AND:$<C_COMPILER_ID:Clang,GNU>>:-rdynamic>"
+    OpenStgBase
+    BEFORE
+    PRIVATE
+        $<$<AND:$<C_COMPILER_ID:Clang,GNU>,$<NOT:$<PLATFORM_ID:Windows,MSYS,WindowsPhone,WindowsStore>>>:-rdynamic>
+        $<$<AND:$<C_COMPILER_ID:Clang,GNU>,$<PLATFORM_ID:Windows,MSYS,WindowsPhone,WindowsStore>>:-Wl,--kill-at,--enable-stdcall-fixup>
 )
 
 if(EnableClient OR EnableBenchmark)

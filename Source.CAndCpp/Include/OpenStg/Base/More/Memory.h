@@ -17,7 +17,7 @@ struct OgBsMrMemoryUnsafeCopy
     const OgConstantString szName;
 };
 
-OgMacroGnuAttribute(nothrow) OgMacroMsvcDeclspec(nothrow) extern
+OgMacroGnuAttribute(nothrow) OgMacroMsvcDeclspec(nothrow) OpenGameApi
 void OgBsMoreMemoryUnsafeCopy(
     const struct OgBsMrMemoryUnsafeCopy **const pcrgstOutput,
     OgUnsignedIntegerSize *const puOutputLength

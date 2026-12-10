@@ -13,9 +13,9 @@
 #endif
 
 /* NOLINTBEGIN(cppcoreguidelines-*) */
-OgMacroGnuAttribute(nothrow, visibility("hidden")) OgMacroMsvcDeclspec(nothrow) extern
+OgMacroGnuAttribute(nothrow, visibility("hidden")) OgMacroMsvcDeclspec(nothrow) OpenGameApi
 enum OgBsBenchmarkException ogPvBsBenchmarkTimerCreate_ImplementedWithTimes(
-    struct ogPvBsPosixBenckmarkTimer *const OgMacroTagRestrict pstTimer,
+    struct ogPvBsBenckmarkTimer *const OgMacroTagRestrict pstTimer,
     enum OgBsBenchmarkCreateOptions ufCreateOptions,
     const OgPVoid pvAddtionalData
 );

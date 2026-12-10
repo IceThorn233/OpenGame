@@ -56,8 +56,8 @@ void OgBsMoreMemoryUnsafeCopy(
 /**
  *
  * REFERENCE "https://git.musl-libc.org/cgit/musl/tree/src/string/memcpy.c"
- * @copyright IceThorn
- * @date Beijing 2026-11-12 23:04:43
+ * \copyright IceThorn
+ * \date Beijing 2026-11-12 23:04:43
  */
 enum OgBsMemoryManipulationException OgBsMemoryCopy(
     const OgPVoid pvDestination,

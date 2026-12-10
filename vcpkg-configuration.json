@@ -1,14 +1,14 @@
 {
-  "default-registry": {
-    "kind": "git",
-    "baseline": "de36db04550a8625e3154b1a758c60035901f244",
-    "repository": "https://github.com/microsoft/vcpkg"
-  },
-  "registries": [
-    {
-      "kind": "artifact",
-      "location": "https://github.com/microsoft/vcpkg-ce-catalog/archive/refs/heads/main.zip",
-      "name": "microsoft"
-    }
-  ]
+    "default-registry": {
+        "kind": "git",
+        "baseline": "cdf9806d2285c3a1894247ee2f53172f75f315e8",
+        "repository": "https://github.com/microsoft/vcpkg"
+    },
+    "registries": [
+        {
+            "kind": "artifact",
+            "location": "https://github.com/microsoft/vcpkg-ce-catalog/archive/refs/heads/main.zip",
+            "name": "microsoft"
+        }
+    ]
 }

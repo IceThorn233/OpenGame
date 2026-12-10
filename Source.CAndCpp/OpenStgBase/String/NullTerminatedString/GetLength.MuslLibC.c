@@ -7,7 +7,7 @@
 #define OgConstantHighBit \
     OgMacroStaticCast(OgUIntPtr, OgConstantLowBits << (sizeof(OgUnsignedCharater) * 8 - 1))
 
-/* REFERENCE "https://git.musl-libc.org/cgit/musl/tree/src/string/strlen.c" */
+ 
 OgUnsignedIntegerSize OgBsNullTerminatedStringUnsafeGetLength_MuslLibC(
     OgConstantString OgMacroTagRestrict pcsString
 ) OgMacroTagNoException

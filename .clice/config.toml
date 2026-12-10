@@ -1,2 +1,7 @@
+
 [[rules]]
 lint = true
+
+
+[diagnostics]
+slow_clang_tidy_checks = true

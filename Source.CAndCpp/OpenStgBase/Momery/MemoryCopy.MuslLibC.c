@@ -23,9 +23,10 @@
 /**
  *
  * REFERENCE "https://git.musl-libc.org/cgit/musl/tree/src/string/memcpy.c"
- * @copyright IceThorn
- * @date Beijing 2026-11-12 23:04:43
+ * \copyright IceThorn
+ * \date Beijing 2026-11-12 23:04:43
  */
+ 
 void OgBsMemoryUnsafeCopy_FromMuslLibC(
     OgPVoid OgMacroTagRestrict const pvDestination,
     OgPCVoid OgMacroTagRestrict const pcvSource,

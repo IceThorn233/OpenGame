@@ -226,6 +226,7 @@ void ogPvBsMemoryCopy128Byte1024Bit_SseAndSse2_UnalignedDestination(
     _mm_storeu_si128(OgMacroReinterpretCast(__m128i *, pvDestination) + 7, memoryAtIndex7);
 }
 
+ 
 void OgBsMemoryUnsafeCopy_SseAndSse2(
     OgPVoid OgMacroTagRestrict const pvDestination,
     OgPCVoid OgMacroTagRestrict const pcvSource,

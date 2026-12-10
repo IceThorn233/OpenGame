@@ -1,8 +1,8 @@
-#include <pthread.h>
-#include <unistd.h>
 #include <stdio.h>
 #include <inttypes.h>
 #if defined(unix) || defined(__unix__) || defined(__unix)
+#include <pthread.h>
+#include <unistd.h>
 #if !defined(OgBaseMacroHeaderTagBase)
 #include <OpenStg/Base/Base.h>
 #endif
@@ -22,7 +22,7 @@
 OgMacroGnuAttribute(always_inline, nothrow) OgMacroMsvc(__forceinline)
 OgMacroMsvcDeclspec(nothrow) static inline
 void ogPvBsBmDeepCleanupTimer(
-    struct ogPvBsPosixBenckmarkTimer *const pstTimer
+    struct ogPvBsBenckmarkTimer *const pstTimer
 ) OgMacroTagNoException
 {
     /* 清除clockid ,tsstPreviousRecordTime 和 tsstTotalTime */
@@ -136,12 +136,12 @@ enum OgBsBenchmarkException ogPvBsBmClockGetTimespec(
 }
 
 enum OgBsBenchmarkException ogPvBsBenchmarkTimerCreate_ImplementedWithClock(
-    struct ogPvBsPosixBenckmarkTimer *const OgMacroTagRestrict pstTimer,
+    struct ogPvBsBenckmarkTimer *const OgMacroTagRestrict pstTimer,
     enum OgBsBenchmarkCreateOptions const efCreateOptions,
     const OgPVoid pvAddtionalData
 ) OgMacroTagNoException
 {
-    memset(OgMacroStaticCast(OgPVoid, pstTimer), 0, sizeof(struct ogPvBsPosixBenckmarkTimer));
+    memset(OgMacroStaticCast(OgPVoid, pstTimer), 0, sizeof(struct ogPvBsBenckmarkTimer));
     enum OgBsBenchmarkException e = OgBsBmExcNone;
     /* 检查参数 */
     switch(OgPvMacroBmCOptGetTimedTarget(efCreateOptions))
@@ -275,26 +275,26 @@ enum OgBsBenchmarkException ogPvBsBenchmarkTimerCreate_ImplementedWithClock(
     return OgBsBmExcNone;
 labCleanup:
     (*pstTimer).u64fStatus |= OgPvBmStInvalidStatus;
-    memset(OgMacroReinterpretCast(OgPVoid, pstTimer), 0, sizeof(struct OgBsStBenckmarkTimer));
+    memset(OgMacroReinterpretCast(OgPVoid, pstTimer), 0, sizeof(struct OgBsBenckmarkTimer));
     return e;
 }
 
 enum OgBsBenchmarkException ogPvBsBenchmarkTimerDestroy_ImplementedWithClock(
-    struct ogPvBsPosixBenckmarkTimer *const OgMacroTagRestrict pstTimer
+    struct ogPvBsBenckmarkTimer *const OgMacroTagRestrict pstTimer
 ) OgMacroTagNoException
 {
-    if(
-        OgStatementHasFlag((*pstTimer).u64fStatus, OgPvBmStInvalidStatus) || /* 状态错误 */
-        OgStatementHasFlag((*pstTimer).u64fStatus, OgPvBmStDestroyed) /* 已销毁的 */
-    )
-    {
-        return OgBsBmExcInvalidStatus;
-    }
     /* 例行检查 */
+    /* 这个检查理论上不会被执行 */
     if(OgPvMacroBmCOptGetImplementationMethod((*pstTimer).efOptions) !=
         OgBsBmCOptImplementedWithClock)
     {
         return OgBsBmExcInvalidParameter;
+    }
+    if(
+        OgStatementHasFlag((*pstTimer).u64fStatus, OgPvBmStDestroyed) /* 已销毁的 */
+    )
+    {
+        return OgBsBmExcInvalidStatus;
     }
     (*pstTimer).u64fStatus |= OgPvBmStDestroyed;
 
@@ -303,7 +303,7 @@ enum OgBsBenchmarkException ogPvBsBenchmarkTimerDestroy_ImplementedWithClock(
 }
 
 enum OgBsBenchmarkException ogPvBsBenchmarkTimerStart_ImplementedWithClock(
-    struct ogPvBsPosixBenckmarkTimer *const OgMacroTagRestrict pstTimer,
+    struct ogPvBsBenckmarkTimer *const OgMacroTagRestrict pstTimer,
     const enum OgBsBenchmarkOperationOptions ufOperationOptions
 ) OgMacroTagNoException
 {
@@ -391,7 +391,7 @@ labUnconverableCleanup:
 }
 
 enum OgBsBenchmarkException ogPvBsBenchmarkTimerSuspend_ImplementedWithClock(
-    struct ogPvBsPosixBenckmarkTimer *const OgMacroTagRestrict pstTimer,
+    struct ogPvBsBenckmarkTimer *const OgMacroTagRestrict pstTimer,
     const enum OgBsBenchmarkOperationOptions ufOperationOptions
 ) OgMacroTagNoException
 {
@@ -445,7 +445,7 @@ labUnconverableCleanup:
 }
 /* Stop */
 enum OgBsBenchmarkException ogPvBsBenchmarkTimerStop_ImplementedWithClock(
-    struct ogPvBsPosixBenckmarkTimer *const OgMacroTagRestrict pstTimer,
+    struct ogPvBsBenckmarkTimer *const OgMacroTagRestrict pstTimer,
     const enum OgBsBenchmarkOperationOptions ufOperationOptions
 ) OgMacroTagNoException
 {
@@ -481,7 +481,7 @@ labUnconverableCleanup:
 /* Resume */
 /* 恢复计时 */
 enum OgBsBenchmarkException ogPvBsBenchmarkTimerResume_ImplementedWithClock(
-    struct ogPvBsPosixBenckmarkTimer *const OgMacroTagRestrict pstTimer,
+    struct ogPvBsBenckmarkTimer *const OgMacroTagRestrict pstTimer,
     const enum OgBsBenchmarkOperationOptions ufOperationOptions
 ) OgMacroTagNoException
 {
@@ -575,7 +575,7 @@ labCleanup:
 }
 
 enum OgBsBenchmarkException ogPvBsBenchmarkTimerGetTotalTime_ImplementedWithTimes(
-    struct ogPvBsPosixBenckmarkTimer *const OgMacroTagRestrict pstTimer,
+    struct ogPvBsBenckmarkTimer *const OgMacroTagRestrict pstTimer,
     struct OgBsBenchmarkTimespec *const OgMacroTagRestrict pstTimespec,
     enum OgBsBenchmarkOperationOptions ufOperationOptions
 ) OgMacroTagNoException
@@ -621,7 +621,7 @@ enum OgBsBenchmarkException ogPvBsBenchmarkTimerGetTotalTime_ImplementedWithTime
     }
 }
 enum OgBsBenchmarkException ogPvBsBenchmarkTimerReset_ImplementedWithClock(
-    struct ogPvBsPosixBenckmarkTimer *const OgMacroTagRestrict pstTimer,
+    struct ogPvBsBenckmarkTimer *const OgMacroTagRestrict pstTimer,
     enum OgBsBenchmarkOperationOptions ufOperationOptions
 ) OgMacroTagNoException
 {

@@ -224,6 +224,8 @@ void ogPvBsMemoryCopy256Byte2048Bit_Avx_UnalignedDestination_Prefetch(
     _mm256_storeu_si256(OgMacroReinterpretCast(__m256i *, pvDestination) + 6, memoryAtIndex6);
     _mm256_storeu_si256(OgMacroReinterpretCast(__m256i *, pvDestination) + 7, memoryAtIndex7);
 }
+
+
 void OgBsMemoryUnsafeCopy_Avx(
     OgPVoid OgMacroTagRestrict const pvDestination,
     OgPCVoid OgMacroTagRestrict const pcvSource,

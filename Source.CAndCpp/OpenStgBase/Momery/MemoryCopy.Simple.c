@@ -15,6 +15,7 @@
 
 /* NOLINTBEGIN(cppcoreguidelines-*) */
 
+ 
 void OgBsMemoryUnsafeCopy_Simple(
     OgPVoid OgMacroTagRestrict const pvDestination,
     OgPCVoid OgMacroTagRestrict const pcvSource,

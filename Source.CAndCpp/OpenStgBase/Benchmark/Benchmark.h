@@ -7,7 +7,11 @@
 #if !defined(OgBaseMacroHeaderTagBenckmark)
 #include <OpenStg/Base/Benchmark.h>
 #endif
+#if defined(_WIN32)
+#include <windows.h>
+#endif
 
+#include <time.h>
 #define OgPvMacroBmCOptGetTimedTarget(Expression) \
     (OgMacroStaticCast(enum OgBsBenchmarkCreateOptions, (Expression)) & 0x0000000F)
 #define OgPvMacroBmCOptGetTimedSubject(Expression) \
@@ -22,21 +26,19 @@ OgMacroCBlockBegin
 #define OgPvBmStDestroyed UINT64_C(0x0000000000000004)
 #define OgPvBmStInvalidStatus UINT64_C(0x0000000000000008)
 
-#if defined(_WIN32)
-#endif
-#if defined(unix) || defined(__unix__) || defined(__unix)
-struct ogPvBsPosixBenckmarkTimer
+struct ogPvBsBenckmarkTimer
 {
     union
     {
         OgMacroAlignAsType(OgUIntPtr) OgUnsignedByte
-            pbTypeSpecialData[OgConstantOgBsStBenckmarkTimerDataSize];
+            pbTypeSpecialData[OgConstantOgBsBenckmarkTimerDataSize];
         OgMacroAlignAsType(OgUIntPtr) struct
         {
             OgUnsignedInteger64 u64SuspendCount;
             OgUnsignedInteger64 u64fStatus;
             union
             {
+#if defined(unix) || defined(__unix__) || defined(__unix)
                 struct
                 {
                     struct timespec tsstPreviousRecordTime;
@@ -49,39 +51,47 @@ struct ogPvBsPosixBenckmarkTimer
                     struct timespec tsstSystemCpuTimeUsed;
                     struct timespec tsstPreviousRecordSystemTime;
                 };
+#endif
+#if defined(_WIN32)
+                struct
+                {
+                    LARGE_INTEGER liQpcPreviousRecordTime;
+                    struct OgBsBenchmarkTimespec bmtsstWin32QpcTotalTime;
+                };
+#endif
             };
             enum OgBsBenchmarkException (*pfnCreate)(
-                struct ogPvBsPosixBenckmarkTimer *const OgMacroTagRestrict,
+                struct ogPvBsBenckmarkTimer *const OgMacroTagRestrict,
                 enum OgBsBenchmarkCreateOptions,
                 OgPVoid
             );
             enum OgBsBenchmarkException (*pfnDestroy)(
-                struct ogPvBsPosixBenckmarkTimer *const OgMacroTagRestrict
+                struct ogPvBsBenckmarkTimer *const OgMacroTagRestrict
             );
             enum OgBsBenchmarkException (*pfnStart)(
-                struct ogPvBsPosixBenckmarkTimer *const OgMacroTagRestrict,
+                struct ogPvBsBenckmarkTimer *const OgMacroTagRestrict,
                 enum OgBsBenchmarkOperationOptions
             );
             enum OgBsBenchmarkException (*pfnStop)(
-                struct ogPvBsPosixBenckmarkTimer *const OgMacroTagRestrict,
+                struct ogPvBsBenckmarkTimer *const OgMacroTagRestrict,
                 enum OgBsBenchmarkOperationOptions
             );
             enum OgBsBenchmarkException (*pfnSuspend)(
-                struct ogPvBsPosixBenckmarkTimer *const OgMacroTagRestrict,
+                struct ogPvBsBenckmarkTimer *const OgMacroTagRestrict,
                 enum OgBsBenchmarkOperationOptions
             );
             enum OgBsBenchmarkException (*pfnResume)(
-                struct ogPvBsPosixBenckmarkTimer *const OgMacroTagRestrict,
+                struct ogPvBsBenckmarkTimer *const OgMacroTagRestrict,
                 enum OgBsBenchmarkOperationOptions
             );
             enum OgBsBenchmarkException (*pfnGetTotalTime)(
-                struct ogPvBsPosixBenckmarkTimer *const OgMacroTagRestrict pstTimer,
-                struct OgBsBenchmarkTimespec *const OgMacroTagRestrict pstTimespec,
-                enum OgBsBenchmarkOperationOptions ufOperationOptions
+                struct ogPvBsBenckmarkTimer *const OgMacroTagRestrict,
+                struct OgBsBenchmarkTimespec *const OgMacroTagRestrict,
+                enum OgBsBenchmarkOperationOptions
             );
             enum OgBsBenchmarkException (*pfnReset)(
-                struct ogPvBsPosixBenckmarkTimer *const OgMacroTagRestrict pstTimer,
-                enum OgBsBenchmarkOperationOptions ufOperationOptions
+                struct ogPvBsBenckmarkTimer *const OgMacroTagRestrict,
+                enum OgBsBenchmarkOperationOptions
             );
 
             enum OgBsBenchmarkCreateOptions efOptions;
@@ -90,65 +100,117 @@ struct ogPvBsPosixBenckmarkTimer
 };
 
 OgMacroStaticAssert(
-    sizeof(struct OgBsStBenckmarkTimer) >= sizeof(struct ogPvBsPosixBenckmarkTimer),
-    "Make sure that converting `struct OgBsStBenckmarkTimer` to `struct OgBsPvStBenckmarkTimer` is "
+    sizeof(struct OgBsBenckmarkTimer) >= sizeof(struct ogPvBsBenckmarkTimer),
+    "Make sure that converting `struct OgBsBenckmarkTimer` to `struct OgBsPvStBenckmarkTimer` is "
     "safe."
 );
 OgMacroStaticAssert(
-    OgMacroAlignOf(struct OgBsStBenckmarkTimer) >= OgMacroAlignOf(struct ogPvBsPosixBenckmarkTimer),
-    "Make sure that converting `struct OgBsStBenckmarkTimer` to `struct OgBsPvStBenckmarkTimer` is "
+    OgMacroAlignOf(struct OgBsBenckmarkTimer) >= OgMacroAlignOf(struct ogPvBsBenckmarkTimer),
+    "Make sure that converting `struct OgBsBenckmarkTimer` to `struct OgBsPvStBenckmarkTimer` is "
     "safe."
 );
 
-OgMacroGnuAttribute(nothrow, visibility("hidden"), nonnull(1)) OgMacroMsvcDeclspec(nothrow) extern
+#if defined(unix) || defined(__unix__) || defined(__unix)
+OgMacroGnuAttribute(nothrow, visibility("hidden"), nonnull(1)) OgMacroMsvcDeclspec(nothrow) OpenGameApi
 enum OgBsBenchmarkException ogPvBsBenchmarkTimerCreate_ImplementedWithClock(
-    struct ogPvBsPosixBenckmarkTimer *const OgMacroTagRestrict pstTimer,
+    struct ogPvBsBenckmarkTimer *const OgMacroTagRestrict pstTimer,
     enum OgBsBenchmarkCreateOptions ufCreateOptions,
     const OgPVoid pvAddtionalData
 ) OgMacroTagNoException;
-OgMacroGnuAttribute(nothrow, visibility("hidden"), nonnull(1)) OgMacroMsvcDeclspec(nothrow) extern
+OgMacroGnuAttribute(nothrow, visibility("hidden"), nonnull(1)) OgMacroMsvcDeclspec(nothrow) OpenGameApi
 enum OgBsBenchmarkException ogPvBsBenchmarkTimerDestroy_ImplementedWithClock(
-    struct ogPvBsPosixBenckmarkTimer *const OgMacroTagRestrict pstTimer
+    struct ogPvBsBenckmarkTimer *const OgMacroTagRestrict pstTimer
 ) OgMacroTagNoException;
-OgMacroGnuAttribute(nothrow, visibility("hidden"), nonnull(1)) OgMacroMsvcDeclspec(nothrow) extern
+OgMacroGnuAttribute(nothrow, visibility("hidden"), nonnull(1)) OgMacroMsvcDeclspec(nothrow) OpenGameApi
 enum OgBsBenchmarkException ogPvBsBenchmarkTimerStart_ImplementedWithClock(
-    struct ogPvBsPosixBenckmarkTimer *const OgMacroTagRestrict pstTimer,
+    struct ogPvBsBenckmarkTimer *const OgMacroTagRestrict pstTimer,
     const enum OgBsBenchmarkOperationOptions ufOperationOptions
 ) OgMacroTagNoException;
-OgMacroGnuAttribute(nothrow, visibility("hidden"), nonnull(1)) OgMacroMsvcDeclspec(nothrow) extern
+OgMacroGnuAttribute(nothrow, visibility("hidden"), nonnull(1)) OgMacroMsvcDeclspec(nothrow) OpenGameApi
 enum OgBsBenchmarkException ogPvBsBenchmarkTimerStop_ImplementedWithClock(
-    struct ogPvBsPosixBenckmarkTimer *const OgMacroTagRestrict pstTimer,
+    struct ogPvBsBenckmarkTimer *const OgMacroTagRestrict pstTimer,
     const enum OgBsBenchmarkOperationOptions ufOperationOptions
 ) OgMacroTagNoException;
-OgMacroGnuAttribute(nothrow, visibility("hidden"), nonnull(1)) OgMacroMsvcDeclspec(nothrow) extern
+OgMacroGnuAttribute(nothrow, visibility("hidden"), nonnull(1)) OgMacroMsvcDeclspec(nothrow) OpenGameApi
 enum OgBsBenchmarkException ogPvBsBenchmarkTimerSuspend_ImplementedWithClock(
-    struct ogPvBsPosixBenckmarkTimer *const OgMacroTagRestrict pstTimer,
+    struct ogPvBsBenckmarkTimer *const OgMacroTagRestrict pstTimer,
     const enum OgBsBenchmarkOperationOptions ufOperationOptions
 ) OgMacroTagNoException;
 
-OgMacroGnuAttribute(nothrow, visibility("hidden"), nonnull(1)) OgMacroMsvcDeclspec(nothrow) extern
+OgMacroGnuAttribute(nothrow, visibility("hidden"), nonnull(1)) OgMacroMsvcDeclspec(nothrow) OpenGameApi
 enum OgBsBenchmarkException ogPvBsBenchmarkTimerResume_ImplementedWithClock(
-    struct ogPvBsPosixBenckmarkTimer *const OgMacroTagRestrict pstTimer,
+    struct ogPvBsBenckmarkTimer *const OgMacroTagRestrict pstTimer,
     const enum OgBsBenchmarkOperationOptions ufOperationOptions
 ) OgMacroTagNoException;
 
-OgMacroGnuAttribute(nothrow, visibility("hidden")) OgMacroMsvcDeclspec(nothrow) extern
+OgMacroGnuAttribute(nothrow, visibility("hidden"), nonnull(1)) OgMacroMsvcDeclspec(nothrow) OpenGameApi
+enum OgBsBenchmarkException ogPvBsBenchmarkTimerReset_ImplementedWithClock(
+    struct ogPvBsBenckmarkTimer *const OgMacroTagRestrict pstTimer,
+    enum OgBsBenchmarkOperationOptions ufOperationOptions
+) OgMacroTagNoException;
+
+OgMacroGnuAttribute(nothrow, visibility("hidden"), nonnull(1, 2))
+OgMacroMsvcDeclspec(nothrow) OpenGameApi
 enum OgBsBenchmarkException ogPvBsBenchmarkTimerGetTotalTime_ImplementedWithTimes(
-    struct ogPvBsPosixBenckmarkTimer *const OgMacroTagRestrict pstTimer,
+    struct ogPvBsBenckmarkTimer *const OgMacroTagRestrict pstTimer,
     struct OgBsBenchmarkTimespec *const OgMacroTagRestrict pstTimespec,
     enum OgBsBenchmarkOperationOptions ufOperationOptions
 ) OgMacroTagNoException;
 
-OgMacroGnuAttribute(nothrow, visibility("hidden")) OgMacroMsvcDeclspec(nothrow) extern
+/*
+OgMacroGnuAttribute(nothrow, visibility("hidden"), nonnull(1)) OgMacroMsvcDeclspec(nothrow) OpenGameApi
 enum OgBsBenchmarkException ogPvBsBenchmarkTimerCreate_ImplementedWithTimes(
-    struct ogPvBsPosixBenckmarkTimer *const OgMacroTagRestrict pstTimer,
+    struct ogPvBsBenckmarkTimer *const OgMacroTagRestrict pstTimer,
     enum OgBsBenchmarkCreateOptions ufCreateOptions,
     const OgPVoid pvAddtionalData
 ) OgMacroTagNoException;
+*/
+#endif
+#if defined(_WIN32)
 
-OgMacroGnuAttribute(nothrow, visibility("hidden")) OgMacroMsvcDeclspec(nothrow) extern
-enum OgBsBenchmarkException ogPvBsBenchmarkTimerReset_ImplementedWithClock(
-    struct ogPvBsPosixBenckmarkTimer *const OgMacroTagRestrict pstTimer,
+OgMacroGnuAttribute(nothrow, visibility("hidden"), nonnull(1)) OgMacroMsvcDeclspec(nothrow) OpenGameApi
+enum OgBsBenchmarkException ogPvBsBenchmarkTimerCreate_ImplementedWithQpc(
+    struct ogPvBsBenckmarkTimer *const OgMacroTagRestrict pstTimer,
+    enum OgBsBenchmarkCreateOptions ufCreateOptions,
+    const OgPVoid pvAddtionalData
+) OgMacroTagNoException;
+OgMacroGnuAttribute(nothrow, visibility("hidden"), nonnull(1)) OgMacroMsvcDeclspec(nothrow) OpenGameApi
+enum OgBsBenchmarkException ogPvBsBenchmarkTimerDestroy_ImplementedWithQpc(
+    struct ogPvBsBenckmarkTimer *const OgMacroTagRestrict pstTimer
+) OgMacroTagNoException;
+OgMacroGnuAttribute(nothrow, visibility("hidden"), nonnull(1)) OgMacroMsvcDeclspec(nothrow) OpenGameApi
+enum OgBsBenchmarkException ogPvBsBenchmarkTimerStart_ImplementedWithQpc(
+    struct ogPvBsBenckmarkTimer *const OgMacroTagRestrict pstTimer,
+    const enum OgBsBenchmarkOperationOptions ufOperationOptions
+) OgMacroTagNoException;
+OgMacroGnuAttribute(nothrow, visibility("hidden"), nonnull(1)) OgMacroMsvcDeclspec(nothrow) OpenGameApi
+enum OgBsBenchmarkException ogPvBsBenchmarkTimerStop_ImplementedWithQpc(
+    struct ogPvBsBenckmarkTimer *const OgMacroTagRestrict pstTimer,
+    const enum OgBsBenchmarkOperationOptions ufOperationOptions
+) OgMacroTagNoException;
+OgMacroGnuAttribute(nothrow, visibility("hidden"), nonnull(1)) OgMacroMsvcDeclspec(nothrow) OpenGameApi
+enum OgBsBenchmarkException ogPvBsBenchmarkTimerSuspend_ImplementedWithQpc(
+    struct ogPvBsBenckmarkTimer *const OgMacroTagRestrict pstTimer,
+    const enum OgBsBenchmarkOperationOptions ufOperationOptions
+) OgMacroTagNoException;
+
+OgMacroGnuAttribute(nothrow, visibility("hidden"), nonnull(1)) OgMacroMsvcDeclspec(nothrow) OpenGameApi
+enum OgBsBenchmarkException ogPvBsBenchmarkTimerResume_ImplementedWithQpc(
+    struct ogPvBsBenckmarkTimer *const OgMacroTagRestrict pstTimer,
+    const enum OgBsBenchmarkOperationOptions ufOperationOptions
+) OgMacroTagNoException;
+
+OgMacroGnuAttribute(nothrow, visibility("hidden"), nonnull(1)) OgMacroMsvcDeclspec(nothrow) OpenGameApi
+enum OgBsBenchmarkException ogPvBsBenchmarkTimerReset_ImplementedWithQpc(
+    struct ogPvBsBenckmarkTimer *const OgMacroTagRestrict pstTimer,
+    enum OgBsBenchmarkOperationOptions ufOperationOptions
+) OgMacroTagNoException;
+
+OgMacroGnuAttribute(nothrow, visibility("hidden"), nonnull(1, 2))
+OgMacroMsvcDeclspec(nothrow) OpenGameApi
+enum OgBsBenchmarkException ogPvBsBenchmarkTimerGetTotalTime_ImplementedWithQpc(
+    struct ogPvBsBenckmarkTimer *const OgMacroTagRestrict pstTimer,
+    struct OgBsBenchmarkTimespec *const OgMacroTagRestrict pstTimespec,
     enum OgBsBenchmarkOperationOptions ufOperationOptions
 ) OgMacroTagNoException;
 #endif

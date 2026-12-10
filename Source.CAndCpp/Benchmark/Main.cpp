@@ -1,13 +1,12 @@
 #include <cstdio>
+#include <unistd.h>
+#include <OpenStg/Base/Benchmark.h>
+#include <OpenStg/Base/More/Memory.h>
+#include <stdlib.h>
 #if defined(__cplusplus) && __cplusplus >= 202302L
 import std;
 #else
-#include <random>
-#include <format>
 #endif
-#include <OpenStg/Base/Benchmark.h>
-#include <OpenStg/Base/More/Memory.h>
-#include "../OpenStgBase/InlineFunction.h"
 
 constexpr inline size_t c_uSourceBufferLength = 128 * 1024 * 1024;
 /* 这里预留了偏移量 */
@@ -36,32 +35,27 @@ int main(
     /* NOLINTBEGIN(cppcoreguidelines-*,cert-err33-c) */
     const auto lmbdDeleter = [](OgUnsignedByte *pAlignedMemory) {
 #if defined(_WIN32)
-        _aligned_free(pAlignedMemory)
 #else
         free(pAlignedMemory);
 #endif
     };
-    std::shared_ptr<OgUnsignedByte[]> spbSource(
-        OgMacroReinterpretCast(
-            OgUnsignedByte *,
+    const auto lmbAllocator = [](OgUnsignedIntegerSize uSize) -> auto * {
 #if defined(_WIN32)
-            _aligned_malloc(uSourceBufferLength, OgMacroAlignOf(OgUnsignedInteger64) * 4)
+        return _aligned_alloc(
+            OgMacroStaticCast(size_t, uSize), OgMacroAlignOf(OgUnsignedInteger64) * 4
+        );
 #else
-            aligned_alloc(OgMacroAlignOf(OgUnsignedInteger64) * 4, c_uSourceBufferLength)
+        return aligned_alloc(
+            OgMacroAlignOf(OgUnsignedInteger64) * 4, OgMacroStaticCast(size_t, uSize)
+        );
 #endif
-        ),
-        lmbdDeleter
+    };
+
+    std::shared_ptr<OgUnsignedByte[]> spbSource(
+        OgMacroReinterpretCast(OgUnsignedByte *, lmbAllocator(c_uSourceBufferLength)), lmbdDeleter
     );
     std::shared_ptr<OgUnsignedByte[]> spbDestination(
-        OgMacroReinterpretCast(
-            OgUnsignedByte *,
-#if defined(_WIN32)
-            _aligned_malloc(uSourceBufferLength, OgMacroAlignOf(OgUnsignedInteger64) * 4)
-#else
-            aligned_alloc(OgMacroAlignOf(OgUnsignedInteger64) * 4, c_uSourceBufferLength)
-#endif
-        ),
-        lmbdDeleter
+        OgMacroReinterpretCast(OgUnsignedByte *, lmbAllocator(c_uSourceBufferLength)), lmbdDeleter
     );
     /* NOLINTEND(cppcoreguidelines-*,cert-err33-c) */
 
@@ -70,9 +64,9 @@ int main(
         exitWithMessage(std::format("No memory."));
     }
 
-    struct OgBsStBenckmarkTimer stBmTimer{};
-    const struct OgBsMrMemoryUnsafeCopy *rgMemoryUnsafeCopyFunction = OgNullptr;
+    struct OgBsBenckmarkTimer stBmTimer{};
     struct OgBsBenchmarkTimespec stBsTimespec{};
+    const struct OgBsMrMemoryUnsafeCopy *rgMemoryUnsafeCopyFunction = OgNullptr;
     OgUnsignedIntegerSize uLength = 0;
     size_t uSize = 0;
     /* NOLINTBEGIN(cert-msc*) */
@@ -93,6 +87,7 @@ int main(
     );
     memset(OgMacroReinterpretCast(OgPVoid, spSourceSpan.data()), 0, spSourceSpan.size());
     memset(OgMacroReinterpretCast(OgPVoid, spDestinationSpan.data()), 0, spDestinationSpan.size());
+
     for(auto &byte : spSourceSpan)
     {
         byte = OgMacroStaticCast(OgUnsignedByte, rgRandomGenerator());
@@ -132,7 +127,9 @@ int main(
             if(auto err = OgBsBenchmarkTimerResume(&stBmTimer, OgBsBmOpOptNone);
                 err != OgBsBmExcNone)
             {
-                exitWithMessage(std::format("0x{:04x}:{}", (unsigned int)err, "Faild to reset timer."));
+                exitWithMessage(
+                    std::format("0x{:04x}:{}", (unsigned int)err, "Faild to reset timer.")
+                );
             }
             stMemoryUnsafeCopy.fn(
                 OgMacroReinterpretCast(OgPVoid, spDestinationSpanWithOffset.data()),
@@ -141,52 +138,68 @@ int main(
             if(auto err = OgBsBenchmarkTimerSuspend(&stBmTimer, OgBsBmOpOptNone);
                 err != OgBsBmExcNone)
             {
-                exitWithMessage(std::format("0x{:04x}:{}", (unsigned int)err, "Faild to suspend timer."));
+                exitWithMessage(
+                    std::format("0x{:04x}:{}", (unsigned int)err, "Faild to suspend timer.")
+                );
             }
 
             if(auto err =
                     OgBsBenchmarkTimerGetTotalTime(&stBmTimer, &stBsTimespec, OgBsBmOpOptNone);
                 err != OgBsBmExcNone)
             {
-                exitWithMessage(std::format("0x{:04x}:{}", (unsigned int)err, "Faild to get total time."));
+                exitWithMessage(
+                    std::format("0x{:04x}:{}", (unsigned int)err, "Faild to get total time.")
+                );
             }
 
             if(auto err = OgBsBenchmarkTimerReset(&stBmTimer, OgBsBmOpOptNone);
                 err != OgBsBmExcNone)
             {
-                exitWithMessage(std::format("0x{:04x}:{}", (unsigned int)err, "Faild to reset timer."));
+                exitWithMessage(
+                    std::format("0x{:04x}:{}", (unsigned int)err, "Faild to reset timer.")
+                );
             }
-            if(auto e = memcmp(
+            if(memcmp(
                    OgMacroReinterpretCast(OgPVoid, spDestinationSpanWithOffset.data()),
                    OgMacroReinterpretCast(OgPVoid, spSourceSpan.data()), uSize
-               );
-                e == 0)
+               ) == 0)
             {
                 szTemp = std::format(
                     "{:}.{:03}", stBsTimespec.u64Seconds,
                     stBsTimespec.u64Nanoseconds / (1 * 1000 * 1000)
                 );
-                uTimeUsedStringLength = std::max(uTimeUsedStringLength, szTemp.size());
+                uTimeUsedStringLength = std::max(
+                    uTimeUsedStringLength, OgMacroStaticCast(OgUnsignedIntegerSize, szTemp.size())
+                );
                 rgszTimeUsed.push_back(std::move(szTemp));
 
                 szTemp = std::format("{:}", uOffset);
-                uAlignOffsetStringLength = std::max(uAlignOffsetStringLength, szTemp.size());
+                uAlignOffsetStringLength = std::max(
+                    uAlignOffsetStringLength,
+                    OgMacroStaticCast(OgUnsignedIntegerSize, szTemp.size())
+                );
                 rgszAlignOffset.push_back(std::move(szTemp));
 
                 szvTemp = stMemoryUnsafeCopy.szName;
-                uFunctionNameLength = std::max(uFunctionNameLength, szvTemp.size());
+                uFunctionNameLength = std::max(
+                    uFunctionNameLength, OgMacroStaticCast(OgUnsignedIntegerSize, szvTemp.size())
+                );
                 rgszvFunctionName.push_back(szvTemp);
 
                 szvTemp = OgMacroBooleanToString((uOffset) != 0);
-                uIsAlignedStringLength = std::max(uIsAlignedStringLength, szvTemp.size());
+                uIsAlignedStringLength = std::max(
+                    uIsAlignedStringLength, OgMacroStaticCast(OgUnsignedIntegerSize, szvTemp.size())
+                );
                 rgszvIsAligned.push_back(szvTemp);
             }
             else
             {
-                exitWithMessage(std::format(
-                    "Function {:} is invalid or benchmark program is invalid.",
-                    stMemoryUnsafeCopy.szName
-                ));
+                exitWithMessage(
+                    std::format(
+                        "Function {:} is invalid or benchmark program is invalid.",
+                        stMemoryUnsafeCopy.szName
+                    )
+                );
             }
         }
     }
@@ -200,15 +213,16 @@ int main(
     }
     for(size_t uIndex = 0; uIndex < rgszvIsAligned.size(); uIndex++)
     {
-        szTemp = std::format(
-            "|%-{0:}s|%-{1:}s|%-{2:}s|%-{3:}s|\n", uFunctionNameLength, uIsAlignedStringLength,
-            uAlignOffsetStringLength, uTimeUsedStringLength
-        );
         /* NOLINTBEGIN(cppcoreguidelines-*,cert-err33-c) */
         fprintf(
-            stdout, szTemp.data(), rgszvFunctionName.at(uIndex).data(),
-            rgszvIsAligned.at(uIndex).data(), rgszAlignOffset.at(uIndex).data(),
-            rgszTimeUsed.at(uIndex).data()
+            stdout,
+            std::format(
+                "|%-{0:}s|%-{1:}s|%-{2:}s|%-{3:}s|\n", uFunctionNameLength, uIsAlignedStringLength,
+                uAlignOffsetStringLength, uTimeUsedStringLength
+            )
+                .data(),
+            rgszvFunctionName.at(uIndex).data(), rgszvIsAligned.at(uIndex).data(),
+            rgszAlignOffset.at(uIndex).data(), rgszTimeUsed.at(uIndex).data()
         );
         /* NOLINTEND(cppcoreguidelines-*,cert-err33-c) */
     }

@@ -71,7 +71,6 @@ enum OgBsBenchmarkCreateOptions
     OgBsBmCOptTimedTargetMonotonic = 0x00000003,
     OgBsBmCOptTimedTargetRealtime = 0x00000004,
     OgBsBmCOptTimedSubjectOnlyRealTime = 0x00000010,
-    OgBsBmCOptTimedSubjectBothUserModeAndKernalMode = 0x00000020,
     OgBsBmCOptImplementedByUser = 0x00000000,
 #if defined(unix) || defined(__unix) || defined(__unix__)
     OgBsBmCOptImplementedWithClock = 0x00000100,
@@ -91,7 +90,7 @@ enum OgBsBenchmarkCreateOptions
      * \var OgBsBenchmarkOptions OgBsBmOptDefault
      * \brief Default configuration.
      */
-    OgBsBmCOptDefault = OgBsBmCOptTimedTargetThread | OgBsBmCOptTimedSubjectOnlyRealTime,
+    OgBsBmCOptDefault = OgBsBmCOptTimedTargetThread,
     /**
      * \var OgBsBenchmarkOptions OgBsBmOptAyachiNene
      * \brief Ciallo～(∠・ω< )⌒★
@@ -107,7 +106,8 @@ struct OgBsBenchmarkTimespec
 enum OgBsBenchmarkOperationOptions
 {
     OgBsBmOpOptNone = 0,
-    OgBsBmOpOptSuspendAtStart = 0x00000001
+    OgBsBmOpOptSuspendAtStart = 0x00000001,
+    OgBsBmOpOptRecursiveResume = 0x00000002,
 };
 #define OgConstantOgBsBenckmarkTimerDataSize 256
 #define OgConstantOgBsBenckmarkTimerHiddenVariableSize 8

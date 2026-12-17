@@ -147,6 +147,7 @@ enum OgBsBenchmarkException ogPvBsBenchmarkTimerCreate_ImplementedWithClock(
     switch(OgPvMacroBmCOptGetTimedTarget(efCreateOptions))
     {
     case OgBsBmCOptTimedTargetThread:
+    case 0: /* 默认值 */
         {
             pthread_t pthrId =
                 ((pvAddtionalData != OgNullptr)
@@ -236,15 +237,9 @@ enum OgBsBenchmarkException ogPvBsBenchmarkTimerCreate_ImplementedWithClock(
     switch(OgPvMacroBmCOptGetTimedSubject(efCreateOptions))
     {
     case OgBsBmCOptTimedSubjectOnlyRealTime:
+    case 0: /* 默认值 */
         {
             OgStatementSetEmunFlag((*pstTimer).efOptions, OgBsBmCOptTimedSubjectOnlyRealTime);
-        }
-        break;
-    case OgBsBmCOptTimedSubjectBothUserModeAndKernalMode:
-        {
-            /* ClockT 系列函数无法统计用户模式和内核模式耗时 */
-            e = OgBsBmExcNotSupport;
-            goto labCleanup;
         }
         break;
     default:
@@ -501,7 +496,12 @@ enum OgBsBenchmarkException ogPvBsBenchmarkTimerResume_ImplementedWithClock(
         e = OgBsBmExcInvalidStatus;
         goto labCleanup;
     }
-    else if((*pstTimer).u64SuspendCount == 1)
+    else if(
+        (*pstTimer).u64SuspendCount == 1 ||
+        /* 循环恢复 */
+        (OgStatementHasFlag((*pstTimer).efOptions, OgBsBmCOptRecursiveSuspendAndResume) &&
+            OgStatementHasFlag(ufOperationOptions, OgBsBmOpOptRecursiveResume))
+    )
     {
         OgStatementIfSwitch(
             clock_gettime((*pstTimer).cidClockId, &(*pstTimer).tsstPreviousRecordTime) == -1, errno
@@ -551,7 +551,8 @@ enum OgBsBenchmarkException ogPvBsBenchmarkTimerResume_ImplementedWithClock(
             }
             break;
         }
-        (*pstTimer).u64SuspendCount -= 1;
+        default
+        (*pstTimer).u64SuspendCount = 0;
     }
     else if((*pstTimer).u64SuspendCount > OgConstantUnsingedIntegerSizeMax)
     {

@@ -303,7 +303,7 @@ typedef uint32_t OgUtf32Character, *OgUtf32String;
 #endif
 #endif
 
-/* NOLINTEND(cppcoreguidelines-*) */
 
+/* NOLINTEND(cppcoreguidelines-*) */
 OgMacroCBlockEnd
 #endif

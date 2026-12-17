@@ -23,8 +23,13 @@ option(EnableUnitTest "启用单元测试。" TRUE)
 option(EnableAnalyzer "启用静态检测" FALSE)
 option(EnableCpp2xModules "启用标准C++模块" FALSE)
 option(EnableBenchmark "启用测速" FALSE)
+option(
+    EnableGenerateMicrosoftProgramDatabase
+    "Use pdb as debug database."
+    FALSE
+)
+option(EnableGenerateMicrosoftImplib "Generate .lib file for msvc." TRUE)
 
-set(CMAKE_IMPORT_LIBRARY_PREFIX "lib")
 find_package(PkgConfig QUIET)
 if(EnableLibdwarf)
     if(CMAKE_VERSION VERSION_GREATER_EQUAL 4.1)
@@ -125,6 +130,18 @@ else()
     set(EnableAvx FALSE)
 endif()
 
+if(CMAKE_SYSTEM_NAME MATCHES [=[^(CYGWIN|MSYS|Windows|WindowsPhone)$]=])
+    if(EnablePrecompilationHeaders)
+        set(EnablePrecompilationHeaders TRUE)
+    endif()
+    if(EnableGenerateMicrosoftImplib)
+        set(EnableGenerateMicrosoftImplib TRUE)
+    endif()
+else()
+    set(EnablePrecompilationHeaders FALSE)
+    set(EnableGenerateMicrosoftImplib FALSE)
+endif()
+
 set(IsBigEndian FALSE)
 test_big_endian(IsBigEndian)
 
@@ -162,6 +179,12 @@ message(STATUS "\tEnableAnalyzer=${EnableAnalyzer}")
 message(STATUS "\tEnableBenchmark=${EnableBenchmark}")
 message(STATUS "\tEnableCpp2xModules=${EnableCpp2xModules}")
 message(STATUS "\tEnablePrecompilationHeaders=${EnablePrecompilationHeaders}")
+message(
+    STATUS "\tEnableMicrosoftProgramDatabase=${EnableMicrosoftProgramDatabase}"
+)
+message(
+    STATUS "\tEnableGenerateMicrosoftImplib=${EnableGenerateMicrosoftImplib}"
+)
 
 add_library(OpenStgBase SHARED)
 target_sources(
@@ -324,8 +347,9 @@ target_link_options(
     BEFORE
     PRIVATE
         $<$<AND:$<C_COMPILER_ID:Clang,GNU>,$<NOT:$<PLATFORM_ID:Windows,MSYS,WindowsPhone,WindowsStore>>>:-rdynamic>
-        $<$<AND:$<C_COMPILER_ID:Clang,GNU>,$<PLATFORM_ID:Windows,MSYS,WindowsPhone,WindowsStore>>:-Wl,--kill-at,--enable-stdcall-fixup>
 )
+Generate_Microsoft_Pdb(OpenStgBase)
+Generate_Microsoft_ImportLib(OpenStgBase)
 
 if(EnableClient OR EnableBenchmark)
     if(CMAKE_VERSION VERSION_GREATER_EQUAL 4.1)

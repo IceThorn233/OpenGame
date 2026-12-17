@@ -1,11 +1,11 @@
-<?xml-model href="https://fastly.jsdelivr.net/gh/dotnet/msbuild@main/src/MSBuild/MSBuild/Microsoft.Build.Core.xsd"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
     <ItemGroup Condition="'$(MSBuildProjectExtension)' == '.vcxproj'">
         <ProjectCapability Include="PackageReferences"/>
     </ItemGroup>
     <PropertyGroup Condition="'$(MSBuildProjectExtension)' == '.csproj' Or '$(MSBuildProjectExtension)' == '.fsproj' Or '$(MSBuildProjectExtension)' == '.vbproj'">
         <OutDir>$(MSBuildThisFileDirectory)build\$(Configuration)\</OutDir>
-        <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)build\Dotnet\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+        <BaseOutputPath>$(MSBuildThisFileDirectory)build\</BaseOutputPath>
+        <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)build\Obj\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
         <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
         <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
         <UseCommonOutputDirectory>true</UseCommonOutputDirectory>

@@ -78,7 +78,7 @@ format:
   # space_before_definition_paren: true
 
   # Output casing for command names: lower, upper, or unchanged.
-  command_case: lower
+  command_case: unchanged
 
   # Output casing for recognized keywords and flags: lower, upper, or unchanged.
   keyword_case: upper

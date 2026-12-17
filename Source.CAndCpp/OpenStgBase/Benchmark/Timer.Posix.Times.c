@@ -11,6 +11,7 @@
 #if !defined(OgBaseMacroHeaderTagBaseBenchmark)
 #include "Benchmark.h"
 #endif
+#include <sys/times.h>
 
 /* NOLINTBEGIN(cppcoreguidelines-*) */
 OgMacroGnuAttribute(nothrow, visibility("hidden")) OgMacroMsvcDeclspec(nothrow) OpenGameApi

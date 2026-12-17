@@ -1,4 +1,3 @@
-<?xml-model href="https://fastly.jsdelivr.net/gh/dotnet/msbuild@main/src/MSBuild/Microsoft.Build.xsd"?>
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
     <ItemGroup Condition="$(OGameDotnetProjectAotProject) And $(RuntimeIdentifier.StartsWith('win'))">
         <PackageReference Include="VC-LTL" Version="5.3.1"/>

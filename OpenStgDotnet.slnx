@@ -10,8 +10,5 @@
         <Project Path="Source.Dotnet/Sources/Network/Network.csproj"/>
         <Project Path="Source.Dotnet/Sources/Graphics/Graphics.csproj"/>
     </Folder>
-    <Folder Name="/Tasks/">
-        <Project Path="Source.Dotnet/Tasks/Tasks/Tasks.csproj"/>
-    </Folder>
 </Solution>
 
